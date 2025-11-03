@@ -1,0 +1,2502 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Aplikasi pembelajaran keragaman budaya dan kearifan lokal Indonesia untuk siswa SD Kelas 4">
+    <meta name="theme-color" content="#667eea">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="meKeLoTreng">
+    <link rel="manifest" href="data:application/json;base64,eyJuYW1lIjoibWVLZUxvVHJlbmciLCJzaG9ydF9uYW1lIjoibWVLZUxvVHJlbmciLCJzdGFydF91cmwiOiIuIiwiZGlzcGxheSI6InN0YW5kYWxvbmUiLCJiYWNrZ3JvdW5kX2NvbG9yIjoiI2ZmZmZmZiIsInRoZW1lX2NvbG9yIjoiIzY2N2VlYSIsImljb25zIjpbeyJzcmMiOiJkYXRhOmltYWdlL3N2Zyt4bWwsJTNDc3ZnIHhtbG5zPSdodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2Zycgdmlld0JveD0nMCAwIDEwMCAxMDAnJTNFJTNDcmVjdCBmaWxsPSclMjM2NjdlZWEnIHdpZHRoPScxMDAnIGhlaWdodD0nMTAwJy8lM0UlM0N0ZXh0IHg9JzUwJyB5PSc2MCcgZm9udC1zaXplPSc1MCcgdGV4dC1hbmNob3I9J21pZGRsZSclM0UlRjAlOUYlOEYlOUIlM0MvdGV4dCUzRSUzQy9zdmclM0UiLCJzaXplcyI6IjE5MngxOTIiLCJ0eXBlIjoiaW1hZ2Uvc3ZnK3htbCJ9XX0=">
+    <title>meKeLoTreng - Keragaman Budaya & Kearifan Lokal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            min-height: 100vh;
+            padding: 10px;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 480px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #ecf0f1 0%, #bdc3c7 100%);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 20px;
+            min-height: 400px;
+            background: #f8f9fa;
+        }
+
+        .menu-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .menu-btn {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            border: none;
+            padding: 20px 15px;
+            border-radius: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            text-transform: uppercase;
+            width: 100%;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .menu-btn:active {
+            transform: scale(0.95);
+        }
+
+        .menu-btn.orange {
+            background: linear-gradient(135deg, #d35400 0%, #c0392b 100%);
+        }
+
+        .menu-btn.green {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+        }
+
+        .menu-btn.blue {
+            background: linear-gradient(135deg, #2980b9 0%, #1f618d 100%);
+        }
+
+        .menu-btn.purple {
+            background: linear-gradient(135deg, #8e44ad 0%, #6c3483 100%);
+            color: white;
+        }
+
+        .menu-btn.red {
+            background: linear-gradient(135deg, #c0392b 0%, #922b21 100%);
+        }
+
+        .back-btn, .exit-btn {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .exit-btn {
+            background: linear-gradient(135deg, #c0392b 0%, #922b21 100%);
+        }
+
+        .submenu-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .submenu-list li {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 18px;
+            margin: 10px 0;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .submenu-list li:active {
+            transform: scale(0.98);
+        }
+
+        .content-detail {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 15px;
+            line-height: 1.8;
+            font-size: 17px;
+            text-align: justify;
+        }
+
+        .content-detail h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        .content-detail h3 {
+            color: #34495e;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 20px;
+            text-align: left;
+        }
+
+        .content-detail p {
+            text-align: justify;
+            line-height: 1.9;
+        }
+
+        .content-detail img {
+            width: 100%;
+            border-radius: 10px;
+            margin: 15px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .video-container {
+            margin: 20px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 250px;
+            border: none;
+        }
+
+        .game-container {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        .game-item {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 2px solid #667eea;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .game-option {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .game-option:active {
+            transform: scale(0.95);
+        }
+
+        .game-option.correct {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .game-option.wrong {
+            background: linear-gradient(135deg, #ff6b6b 0%, #c92a2a 100%);
+        }
+
+        .input-group {
+            margin: 15px 0;
+        }
+
+        .input-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            font-size: 17px;
+        }
+
+        .quiz-question {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            border-left: 5px solid #34495e;
+        }
+
+        .quiz-stimulus {
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-style: italic;
+            line-height: 1.9;
+            font-size: 17px;
+            text-align: justify;
+        }
+
+        .quiz-options {
+            margin-top: 15px;
+        }
+
+        .quiz-option {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            border: 2px solid #bdc3c7;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 17px;
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        .quiz-option:hover {
+            border-color: #34495e;
+            background: #ecf0f1;
+        }
+
+        .quiz-option.selected {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            border-color: #2c3e50;
+        }
+
+        .score-board {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            margin: 20px 0;
+        }
+
+        .score-board h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .score-board .score {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .action-buttons button {
+            flex: 1;
+            min-width: 140px;
+            padding: 15px 10px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .action-buttons button:active {
+            transform: scale(0.95);
+        }
+
+        .btn-print {
+            background: linear-gradient(135deg, #2980b9 0%, #1f618d 100%);
+        }
+
+        .btn-share {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+        }
+
+        .btn-retry {
+            background: linear-gradient(135deg, #d35400 0%, #c0392b 100%);
+        }
+
+        .reference-list {
+            list-style: none;
+        }
+
+        .reference-list li {
+            background: white;
+            padding: 18px;
+            margin: 12px 0;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .reference-list a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 17px;
+            display: block;
+        }
+
+        .about-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            line-height: 1.9;
+            font-size: 17px;
+            text-align: justify;
+        }
+
+        .about-section h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        .about-section h3 {
+            color: #34495e;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-size: 20px;
+            text-align: left;
+        }
+
+        .about-section ul {
+            text-align: left;
+        }
+
+        .developer-info {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .developer-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            height: 100%;
+            transition: width 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        audio {
+            width: 100%;
+            margin: 15px 0;
+            border-radius: 10px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            font-size: 20px;
+            color: #667eea;
+        }
+
+        .loading::after {
+            content: '...';
+            animation: dots 1.5s steps(4, end) infinite;
+        }
+
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 15px;
+            font-size: 14px;
+        }
+
+        .footer p {
+            margin: 5px 0;
+            opacity: 0.9;
+        }
+
+        .success-animation {
+            animation: bounce 0.5s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        .info-box {
+            background: #fef5e7;
+            border-left: 5px solid #f39c12;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 17px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .success-box {
+            background: #eafaf1;
+            border-left: 5px solid #27ae60;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 17px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .warning-box {
+            background: #fadbd8;
+            border-left: 5px solid #c0392b;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 17px;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .word-match-game {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .word-item {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            word-wrap: break-word;
+        }
+
+        .word-item:active {
+            transform: scale(0.95);
+        }
+
+        .word-item.selected {
+            background: linear-gradient(135deg, #d35400 0%, #c0392b 100%);
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(211, 84, 0, 0.5);
+        }
+
+        .word-item.matched {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+            pointer-events: none;
+            animation: matchSuccess 0.5s ease;
+        }
+
+        .word-item.wrong-match {
+            background: linear-gradient(135deg, #c0392b 0%, #922b21 100%);
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes matchSuccess {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .guess-word-game {
+            margin: 20px 0;
+        }
+
+        .word-display {
+            font-size: 32px;
+            font-weight: bold;
+            text-align: center;
+            letter-spacing: 8px;
+            margin: 30px 0;
+            color: #667eea;
+            font-family: monospace;
+        }
+
+        .keyboard {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+            margin: 20px 0;
+        }
+
+        .key {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 12px 8px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+
+        .key:active {
+            transform: scale(0.9);
+        }
+
+        .key.used {
+            background: #95a5a6;
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        .hint-box {
+            background: #e7f3ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #4facfe;
+            font-size: 16px;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .back-btn, .exit-btn, .action-buttons {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🗺️ KERAGAMAN BUDAYA "meKeLoTreng"</h1>
+            <p>(Memuat Kearifan Lokal Trenggalek)</p>
+        </div>
+        
+        <div class="content" id="content">
+            <!-- Main Menu -->
+            <div id="mainMenu">
+                <div class="menu-grid">
+                    <button class="menu-btn" onclick="showSection('materi')">
+                        <span style="font-size: 32px;">📚</span>
+                        <span>MATERI</span>
+                    </button>
+                    <button class="menu-btn orange" onclick="showSection('video')">
+                        <span style="font-size: 32px;">🎥</span>
+                        <span>VIDEO PEMBELAJARAN</span>
+                    </button>
+                    <button class="menu-btn green" onclick="showSection('game')">
+                        <span style="font-size: 32px;">🎮</span>
+                        <span>GAME EDUKATIF</span>
+                    </button>
+                    <button class="menu-btn blue" onclick="showSection('quiz')">
+                        <span style="font-size: 32px;">📝</span>
+                        <span>LATIHAN SOAL</span>
+                    </button>
+                    <button class="menu-btn purple" onclick="showSection('referensi')">
+                        <span style="font-size: 32px;">🔗</span>
+                        <span>REFERENSI</span>
+                    </button>
+                    <button class="menu-btn red" onclick="showSection('tentang')">
+                        <span style="font-size: 32px;">ℹ️</span>
+                        <span>TENTANG PENGEMBANG</span>
+                    </button>
+                </div>
+                <div class="footer">
+                    <p><strong>🗺️ meKeLoTreng</strong></p>
+                    <p>Mengenal Keragaman Budaya Memuat Kearifan Lokal Trenggalek</p>
+                    <p style="font-size: 12px; margin-top: 10px;">© 2025 - Aplikasi Pembelajaran Interaktif</p>
+                    <p style="font-size: 12px;">Dikembangkan oleh: Arin Eko Yulianto</p>
+                </div>
+                <button class="exit-btn" onclick="exitApp()">❌ KELUAR</button>
+            </div>
+
+            <!-- Materi Section -->
+            <div id="materiSection" class="hidden">
+                <h2 style="color: #667eea; font-size: 24px; margin-bottom: 20px;">📚 PILIH MATERI</h2>
+                <ul class="submenu-list">
+                    <li onclick="showMateri('kearifan')">📜 KEARIFAN LOKAL</li>
+                    <li onclick="showMateri('rumah')">🛖 RUMAH ADAT</li>
+                    <li onclick="showMateri('pakaian')">🧥 PAKAIAN ADAT</li>
+                    <li onclick="showMateri('lagu')">🎵 LAGU DAERAH</li>
+                    <li onclick="showMateri('tarian')">🪭 TARIAN DAERAH</li>
+                    <li onclick="showMateri('musik')">🪘 ALAT MUSIK DAERAH</li>
+                    <li onclick="showMateri('budaya')">⚱️ BUDAYA ADAT</li>
+                </ul>
+                <button class="back-btn" onclick="goBack()">⬅️ KEMBALI</button>
+            </div>
+
+            <!-- Detail Materi -->
+            <div id="detailMateri" class="hidden"></div>
+
+            <!-- Video Section -->
+            <div id="videoSection" class="hidden">
+                <h2 style="color: #667eea; font-size: 24px; margin-bottom: 20px;">🎥 VIDEO PEMBELAJARAN</h2>
+		<div class="content-detail">
+                    
+                    <h3>Keragaman Budaya Indonesia</h3>
+			<li><a href="https://www.youtube.com/watch?v=y1PHpFek0J8&t=10s" target="_blank">Klik di sini untuk melihat video Keragaman Budaya Indonesia</a></li>
+			<div class="video-container">
+                        <iframe width="300" height="170" src="https://www.youtube.com/embed/y1PHpFek0J8?si=sskCZGGVxBq9MASM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <h3>Kearifan Lokal Nusantara (Cuci Negeri Soya)</h3>
+			<li><a href="https://www.youtube.com/watch?v=Y7l9WiTwvxQ&t=12s" target="_blank">Klik di sini untuk melihat video tentang Cuci Negeri Soya</a></li>
+                    <div class="video-container">
+                        <iframe width="300" height="170" src="https://www.youtube.com/embed/Y7l9WiTwvxQ?si=T4wzWlFn6JREjNpJ" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+		    <h3>Kearifan Lokal Trenggalek (Nyadran Dam Bagong)</h3>
+			<li><a href="https://www.youtube.com/watch?v=eAHwLxifPgQ" target="_blank">Klik di sini untuk melihat video Prosesi Nyadran Dam Bagong</a></li>
+                    <div class="video-container">
+                        <iframe width="300" height="170" src="https://www.youtube.com/embed/eAHwLxifPgQ?si=fge026jeNPW2cie5" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                    <h3>Kearifan Lokal Trenggalek (Larung Sembonyo)</h3>
+			<li><a href="https://www.youtube.com/watch?v=0yJHhsBe5cQ" target="_blank">Klik di sini untuk melihat video Larung Sembonyo</a></li>
+                    <div class="video-container">
+                        <iframe width="300" height="170" src="https://www.youtube.com/embed/0yJHhsBe5cQ?si=NbhL55qZjtEG5HL0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                </div>
+                <button class="back-btn" onclick="goBack()">⬅️ KEMBALI</button>
+            </div>
+
+            <!-- Game Section -->
+            <div id="gameSection" class="hidden">
+                <h2 style="color: #667eea; font-size: 24px; margin-bottom: 20px;">🎮 GAME EDUKATIF</h2>
+                <ul class="submenu-list">
+                    <li onclick="startMatchGame()">🧩 GAME MENJODOHKAN</li>
+                    <li onclick="startGuessGame()">🔤 GAME TEBAK KATA</li>
+                </ul>
+                <div class="action-buttons">
+                    <button class="back-btn" onclick="backToMenu()">🏠 MENU UTAMA</button>
+                </div>
+            </div>
+
+            <!-- Match Game -->
+            <div id="matchGame" class="hidden"></div>
+
+            <!-- Guess Game -->
+            <div id="guessGame" class="hidden"></div>
+
+            <!-- Quiz Section -->
+            <div id="quizSection" class="hidden">
+                <h2 style="color: #667eea; font-size: 24px; margin-bottom: 20px;">📝 LATIHAN SOAL</h2>
+                <div class="content-detail">
+                    <div class="info-box">
+                        <strong>📋 Petunjuk Pengerjaan:</strong><br>
+                        • Isi nama lengkap dan nomor absen Anda<br>
+                        • Baca stimulus dan soal dengan teliti<br>
+                        • Pilih jawaban yang paling tepat<br>
+                        • Terdapat 20 soal pilihan ganda<br>
+                        • Setiap soal bernilai 5 poin
+                    </div>
+                    <div class="input-group">
+                        <label>Nama Lengkap:</label>
+                        <input type="text" id="studentName" placeholder="Masukkan nama lengkap Anda">
+                    </div>
+                    <div class="input-group">
+                        <label>Nomor Absen:</label>
+                        <input type="number" id="studentId" placeholder="Masukkan nomor absen Anda" min="1">
+                    </div>
+                    <button class="menu-btn blue" onclick="startQuiz()" style="width: 100%; margin-top: 20px; font-size: 20px;">▶️ MULAI MENGERJAKAN</button>
+                </div>
+                <div class="action-buttons">
+                    <button class="back-btn" onclick="backToMenu()">🏠 MENU UTAMA</button>
+                </div>
+            </div>
+
+            <!-- Referensi Section -->
+            <div id="referensiSection" class="hidden">
+                <h2 style="color: #667eea; font-size: 24px; margin-bottom: 20px;">🔗 REFERENSI</h2>
+                <ul class="reference-list">
+                    <li><a href="https://id.wikipedia.org/wiki/Budaya_Indonesia" target="_blank">🌏 Wikipedia - Budaya Indonesia</a></li>
+                    <li><a href="https://www.kemdikbud.go.id/" target="_blank">🏛️ Kementerian Pendidikan dan Kebudayaan</a></li>
+                    <li><a href="https://drive.google.com/file/d/1P0dKkDiZ5lQLM8WQ3ZbIwCpla_j81GOr/view?usp=sharing" target="_blank">📖 Materi IPAS Kelas IV Keragaman Budaya dan Kearifan Lokal</a></li>
+                    <li><a href="https://buku.kemdikbud.go.id/" target="_blank">📚 Buku Sekolah Digital Kemdikbud</a></li>
+                    <li><a href="https://sejutamimpirakyattrenggalek.wordpress.com/tradisi/" target="_blank">📜 Tradisi dan Budaya Trenggalek</a></li>
+		    <li><a href="https://satudata.trenggalekkab.go.id/dataset/68/2021/data-cagar-budaya" target="_blank">⚱️ Cagar Budaya Trenggalek</a></li>
+                    <li><a href="https://wonderfulindonesia.co.id/" target="_blank">✈️ Wonderful Indonesia</a></li>
+                </ul>
+                <button class="back-btn" onclick="goBack()">⬅️ KEMBALI</button>
+            </div>
+
+            <!-- Tentang Section -->
+            <div id="tentangSection" class="hidden">
+                <div class="about-section">
+                    <h2>ℹ️ TENTANG APLIKASI</h2>
+                    <p><strong>meKeLoTreng</strong> (Mengenal Ragam Budaya Memuat Kearifan Lokal Trenggalek) adalah aplikasi pembelajaran interaktif yang dirancang khusus untuk siswa kelas 4 SD dalam mempelajari keragaman budaya dan kearifan lokal Indonesia, yang juga memuat kearifan lokal di Kabupaten Trenggalek.</p>
+                    
+                    <h3 style="color: #764ba2; margin-top: 25px; margin-bottom: 15px; font-size: 20px;">🎯 TUJUAN PENGEMBANGAN</h3>
+                    <ul style="line-height: 2; padding-left: 25px; font-size: 17px;">
+                        <li><strong>Memfasilitasi pembelajaran</strong> keragaman budaya dan kearifan lokal sesuai Kurikulum Merdeka</li>
+                        <li><strong>Mengenalkan kearifan lokal Trenggalek</strong> kepada generasi muda agar tetap lestari</li>
+                        <li><strong>Menyediakan media pembelajaran</strong> yang menarik, interaktif, dan mudah diakses</li>
+                        <li><strong>Mengembangkan literasi digital</strong> siswa melalui aplikasi mobile-friendly</li>
+                        <li><strong>Menumbuhkan rasa bangga</strong> terhadap keberagaman budaya Indonesia</li>
+                        <li><strong>Meningkatkan pemahaman</strong> tentang pentingnya melestarikan budaya lokal</li>
+                    </ul>
+
+                    <h3 style="color: #764ba2; margin-top: 25px; margin-bottom: 15px; font-size: 20px;">✨ FITUR APLIKASI</h3>
+                    <ul style="line-height: 2; padding-left: 25px; font-size: 17px;">
+                        <li><strong>Materi Lengkap:</strong> Kearifan lokal, rumah adat, pakaian adat, lagu daerah, tarian, alat musik, dan budaya adat</li>
+                        <li><strong>Video Pembelajaran:</strong> Video edukatif tentang keragaman budaya</li>
+                        <li><strong>Game Edukatif:</strong> Permainan menjodohkan dan tebak kata yang menyenangkan</li>
+                        <li><strong>Latihan Soal:</strong> 20 soal HOTS dengan stimulus literasi dan analisis</li>
+                        <li><strong>Referensi:</strong> Link website pendukung pembelajaran</li>
+                        <li><strong>Mobile-Friendly:</strong> Desain responsif untuk ponsel dan tablet</li>
+                    </ul>
+
+                    <div class="developer-info">
+                        <h3>👨‍💻 PENGEMBANG</h3>
+                        <p style="font-size: 22px; font-weight: bold; margin-top: 15px;">ARIN EKO YULIANTO</p>
+                        <p style="font-size: 16px; margin-top: 10px; opacity: 0.9;">Guru & Pengembang Aplikasi Pendidikan</p>
+                        <p style="font-size: 16px; margin-top: 15px; opacity: 0.9;">Kabupaten Trenggalek, Jawa Timur</p>
+                        <p style="font-size: 15px; margin-top: 15px; opacity: 0.85;">© 2025 meKeLoTreng - Aplikasi Pembelajaran Keragaman Budaya</p>
+                    </div>
+                </div>
+                <button class="back-btn" onclick="goBack()">⬅️ KEMBALI</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let history = ['mainMenu'];
+        let currentSection = 'mainMenu';
+        let quizData = {
+            name: '',
+            studentId: '',
+            answers: [],
+            score: 0
+        };
+
+        // Handle Android back button
+        window.addEventListener('popstate', function(event) {
+            event.preventDefault();
+            goBack();
+        });
+
+        function showSection(section) {
+            // Add fade in animation
+            hideAllSections();
+            
+            if (section === 'quiz') {
+                // Reset quiz section to initial state
+                const quizSection = document.getElementById('quizSection');
+                quizSection.innerHTML = `
+                    <h2 style="color: #667eea; font-size: 24px; margin-bottom: 20px;">📝 LATIHAN SOAL</h2>
+                    <div class="content-detail">
+                        <div class="info-box">
+                            <strong>📋 Petunjuk Pengerjaan:</strong><br>
+                            • Isi nama lengkap dan nomor absen Anda<br>
+                            • Baca stimulus dan soal dengan teliti<br>
+                            • Pilih jawaban yang paling tepat<br>
+                            • Terdapat 20 soal pilihan ganda<br>
+                            • Setiap soal bernilai 5 poin
+                        </div>
+                        <div class="input-group">
+                            <label>Nama Lengkap:</label>
+                            <input type="text" id="studentName" placeholder="Masukkan nama lengkap Anda">
+                        </div>
+                        <div class="input-group">
+                            <label>Nomor Absen:</label>
+                            <input type="number" id="studentId" placeholder="Masukkan nomor absen Anda" min="1">
+                        </div>
+                        <button class="menu-btn blue" onclick="startQuiz()" style="width: 100%; margin-top: 20px; font-size: 20px;">▶️ MULAI MENGERJAKAN</button>
+                    </div>
+                    <button class="back-btn" onclick="goBack()">⬅️ KEMBALI</button>
+                `;
+            }
+            
+            currentSection = section + 'Section';
+            const element = document.getElementById(currentSection);
+            element.classList.remove('hidden');
+            element.classList.add('fade-in');
+            history.push(currentSection);
+            window.history.pushState({}, '');
+            
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function hideAllSections() {
+            const sections = ['mainMenu', 'materiSection', 'detailMateri', 'videoSection', 
+                            'gameSection', 'matchGame', 'guessGame', 'quizSection', 
+                            'referensiSection', 'tentangSection'];
+            sections.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) element.classList.add('hidden');
+            });
+        }
+
+        function goBack() {
+            if (history.length > 1) {
+                history.pop();
+                const previousSection = history[history.length - 1];
+                hideAllSections();
+                document.getElementById(previousSection).classList.remove('hidden');
+                currentSection = previousSection;
+            }
+        }
+
+        function exitApp() {
+            if (confirm('Apakah Anda yakin ingin keluar dari aplikasi?')) {
+                window.close();
+                window.location.href = 'about:blank';
+            }
+        }
+
+        function showMateri(type) {
+            // Hide materiSection and show detailMateri
+            document.getElementById('materiSection').classList.add('hidden');
+            const detailMateri = document.getElementById('detailMateri');
+            let content = '';
+
+            switch(type) {
+                case 'kearifan':
+                    content = `
+                        <div class="content-detail fade-in">
+                            <h2>📜 KEARIFAN LOKAL </h2>
+                            
+                            <div class="info-box">
+                                <strong>💡 Tahukah Kamu?</strong><br>
+                                Kearifan lokal adalah nilai-nilai luhur yang diwariskan turun-temurun untuk menjaga keseimbangan alam dan kehidupan masyarakat.
+                            </div>
+                            
+                            <div class="content-box">
+                    <h3>Cuci Negeri Soya (Ambon)</h3>
+                    <div class="image-box">
+                        <img src="soya.jpg?w=400" alt="soya">
+                    </div>
+                    <p>Cuci negeri soya setiap tahunnya dilaksanakan masyarakat Ambon pada minggu kedua bulan Desember. Upacara adat ini bertujuan membersihkan negeri secara gotong royong untuk menjalin nilai persatuan dan persaudaraan  masyarakat Desa  Soya. Kegiatannya meliputi membersihkan lingkungan, rumah ibadah, dan fasilitas umum sebagai wujud syukur dan persiapan menyambut tahun baru.</p>
+                </div>
+                            <div class="badge">🗓️ Minggu Kedua Desember</div>
+                            <div class="badge">🤝 Gotong Royong</div>
+                            
+			    <div class="content-box">
+                            <h3>Tradisi Sasi (Maluku dan Papua)</h3>
+                    <div class="image-box">
+                        <img src="sasi.jpg?w=400" alt="sasi">
+                    </div>
+                    <p>Tradisi sasi  atau  dalam  istilah  lokal artinya  larangan   yang  terdapat   di daerah Maluku dan Papua. Tradisi sasi merupakan sebuah larangan untuk memanen atau mengambil sumber daya alam tertentu di wilayah adat selama  beberapa waktu. Tradisi ini merupakan larangan  memanen untuk jenis-jenis ikan tertentu.Tradisi ini bisa dilakukan di darat maupun di laut. Tradisi ini dilakukan secara turun-temurun oleh masyarakat Maluku dan Papua. Tradisi pun masih dilakukan hingga sekarang.  Tradisi dilakukan sebagai upaya untuk menjaga ekosistem dan populasi agar tidak rusak atau  habis. Tadisi ini menunjukkan kesadaran masyarakat dalam menjaga kelestarian lingkungan dan keberlanjutan alam.</p>
+                </div>
+                            <div class="badge">🌊 Pelestarian Sumber Daya Alam</div>
+                            <div class="badge">♻️ Keberlanjutan</div>
+                            
+                            <div class="content-box">
+                    <h3>Tradisi Bebie (Sumatera Selatan)</h3>
+                    <div class="image-box">
+                        <img src="bebie.jpg?w=400" alt="bebie">
+                    </div>
+                    <p>Bebie  merupakan suatu  tradisi  menanam padi  secara bersama-sama. Tujuannya agar suatu proses panen dapat dengan cepat terselesaikan. Apabila panen telah selesai,  maka masyarakat akan mengadakan sebuah perayaan. Perayaan ini sebagai bentuk dari rasa syukur atas proses panen yang berhasil dan juga sukses. Tradisi Bebie ini terdapat di Muara Enim, Sumatra  Selatan. Tradisi ini memperkuat kebersamaan dan kekeluargaan antar warga.</p>
+                </div>
+                            <div class="badge">🌾 Pertanian</div>
+                            <div class="badge">🙏 Syukuran</div>
+                            
+		<div class="content-box">
+                    <h3>Tradisi te aro neweak lako (alam adalah aku)- Papua</h3>
+                    <div class="image-box">
+                        <img src="tearo.jpg?w=400" alt="tearo">
+                    </div>
+                    <p>di Papua, terdapat  kepercayaan te aro neweak lako (alam adalah aku). Gunung Erstberg dan Grasberg dipercaya sebagai kepala mama, tanah dianggap sebagai bagian dari hidup manusia. Sehingga pemanfaatan sumber daya alam dilakukan secara hati- hati.</p>
+                </div>
+			   <div class="badge">Pelestarian Sumber Daya Alam</div>
+                            <div class="badge">Keberlanjutan</div>
+	
+		<div class="content-box">
+                    <h3>Tradisi Grebeg Besar- Yogyakarta</h3>
+                    <div class="image-box">
+                        <img src="grebegbesar.jpg?w=400" alt="grebegbesar">
+                    </div>
+                    <p>Tradisi Grebeg besar biasanya dilaksanakan di Masjid  Gede  Kauman  Yogyakarta.  Tradisi  grebeg besar merupakan rangkaian perayaan Iduladha, Keraton Yogyakarta. Keraton Yogyakarta  menyediakan  tujuh  gunungan  berisi  hasil  bumi  sebagai  simbol sedekah   raja  kepada  rakyatnya  sekaligus  wujud  rasa  syukur  kepada  Tuhan.</p>
+                </div>	
+			    <div class="badge">👨‍👩‍👧‍👦 Kerukunan</div>
+                            <div class="badge">🙏 Syukuran</div>
+
+                            <div class="content-box">
+                    <h3>Tradisi Grebeg Selo (Trenggalek)</h3>
+                    <div class="image-box">
+                        <img src="selo.jpg?w=400" alt="selo">
+                    </div>
+                    <p>Grebeg Selo adalah tradisi tahunan di Trenggalek yang dilakukan untuk menghormati leluhur dan memohon keselamatan. Prosesi ini melibatkan arak-arakan budaya, pertunjukan seni, dan doa bersama. Masyarakat membawa berbagai hasil bumi sebagai ungkapan syukur. Tradisi ini menjadi ajang pelestarian budaya lokal dan mempererat persaudaraan. Waktu pelaksanaan: Bulan Selo dalam kalender Jawa, tepatnya pada hari Jumat Legi. Tujuan: Bagian dari upacara bersih desa, yang berfungsi untuk menjaga kebersihan dan kesucian lingkungan serta mempererat hubungan sosial di antara masyarakat.  Makna: Merupakan warisan budaya turun-temurun yang memadukan spiritualitas, kesenian, dan sejarah, serta menjadi wadah pelestarian budaya lokal. Kegiatan: Biasanya melibatkan berbagai kegiatan seperti pertunjukan kesenian tradisional, salah satunya adalah macapat, wayang kulit serta upacara adat lainnya.</p>
+		</div>
+                            <div class="badge">🪮 Bersih Desa</div>
+                            <div class="badge">🎭 Kesenian</div>
+                            
+                            <div class="content-box">
+                    <h3>Tradisi Larung Sembonyo (Pantai Prigi)</h3>
+                    <div class="image-box">
+                        <img src="sembonyo.jpg?w=400" alt="sembonyo">
+                    </div>
+                    <p>Larung Sembonyo adalah upacara adat yang merupakan tradisi nelayan di Pantai Prigi, Trenggalek. Berupa upacara syukur sedekah laut dengan melarung tumpeng raksasa dan sesaji ke tengah laut. Tradisi tahunan ini bertujuan untuk mengucapkan rasa syukur atas hasil laut yang melimpah dan memohon keselamatan saat melaut. Asal usul: Nama "Sembonyo" berasal dari tiruan mempelai dari adonan tepung beras ketan atau batang pisang yang dihias. Prosesi: Persiapan sesaji, termasuk tumpeng raksasa dan aneka hasil bumi. Prosesi arak-arakan tumpeng dan sesaji dari kantor kecamatan menuju pantai. Pelarungan tumpeng dan sesaji ke tengah laut oleh para nelayan, diikuti oleh puluhan perahu lainnya. Makna: Wujud syukur atas hasil laut. Harapan agar nelayan selalu diberikan keselamatan saat melaut. Menjadi daya tarik budaya yang melestarikan kearifan lokal. Tujuan: Menghidupi ekonomi lokal melalui gelaran acara. Menjaga dan melestarikan budaya maritim.</p> 
+		</div>
+                            <div class="badge">🌊 Pantai Prigi</div>
+                            <div class="badge">⚓ Nelayan</div>
+                            
+                            <div class="content-box">
+                    <h3>Tradisi Genduren</h3>
+                    <div class="image-box">
+                        <img src="genduren.jpg?w=400" alt="genduren">
+                    </div>
+                    <p>Genduren adalah tradisi kenduri atau selamatan dalam budaya Jawa. Tradisi ini dilakukan untuk berbagai keperluan seperti syukuran, mengenang orang yang telah meninggal, atau memohon keselamatan. Genduren melibatkan doa bersama dan makan bersama dengan tetangga. Makanan yang disajikan biasanya berupa nasi tumpeng, ingkung ayam, dan berbagai jenis makanan tradisional.</p>
+		</div>
+                            <div class="badge">👨‍👩‍👧‍👦 Silaturahmi, kerukunan, kekeluargaan</div>
+                            <div class="badge">🤲 Doa Bersama</div>
+                            
+                            <div class="content-box">
+                    <h3>Tradisi Megengan</h3>
+                    <div class="image-box">
+                        <img src="megengan.jpg?w=400" alt="megengan">
+                    </div>
+                    <p>Megengan adalah tradisi menyambut bulan Ramadan dalam budaya Jawa. Tradisi ini dilakukan dengan membuat berbagai macam makanan untuk dibagikan kepada tetangga dan kerabat. Megengan juga menjadi momen silaturahmi dan mempererat hubungan sosial. Tradisi ini mengajarkan nilai berbagi dan mempersiapkan diri menyambut bulan suci.</p>
+		</div>
+                            <div class="badge">🌙 Saling Memaafkan, Silaturahmi, Kerukunan, Kekeluargaan</div>
+                            <div class="badge">🎁 Berbagi</div>
+                            
+                            <div class="content-box">
+                    <h3>Tradisi Kupatan</h3>
+                    <div class="image-box">
+                        <img src="kupatan.jpg?w=400" alt="kupatan">
+                    </div>
+                    <p>Kupatan adalah tradisi perayaan setelah Idul Fitri dalam budaya Jawa. Tradisi ini dilakukan pada hari ke-7 setelah Lebaran pertama (1 syawal) dengan membuat ketupat dan berbagai makanan khas. Tradisi ini dari dulu sudah dilaksanakan turun temurun oleh masyarakat Durenan. Namun saat ini di kecamatan lain sudah mulai mengikuti tradisi kupatan sebagai perayaan setelah puasa sunah 6 hari setelah 1 syawal.  Dari kata Kupat yang artinya ngaku lepat, memiliki filosofi bahwa di hari kupatan itu kita saling mengakui kesalahan dan saling meminta maaf. Sedangkan bentuik kegiatannya, masyarakat saling berkunjung untuk bersilaturahmi dan bemaaf-maafan sambil berbagi makanan yang salah satunya adalah kupat itu sendiri. Kupatan menjadi simbol kerukunan dan kebersamaan antar umat beragama, karena tradisi tersebut tidak membatasi umat yang beragama islam saja akan tetapi umat beragama yang lain juga boleh bersilaturahmi ke tetangga untuk bermaaf maafan dan makan kupat bersama.</p>
+		</div>
+                            <div class="success-box">
+                                <strong>🌟 Filosofi Kupatan:</strong><br>
+                                • <strong>Ngaku Lepat</strong> = Mengakui kesalahan<br>
+                                • <strong>Janur</strong> = Cahaya hati (jatining nur)<br>
+                                • <strong>Anyaman Rumit</strong> = Kerumitan kesalahan manusia<br>
+                                • <strong>Nasi Putih</strong> = Kesucian hati
+                            </div>
+                            
+                            <div class="content-box">
+                    <h3>Tradisi Nyadran</h3>
+                    <div class="image-box">
+                        <img src="nyadran.jpg?w=400" alt="nyadran">
+                    </div>
+                    <p>Nyadran adalah tradisi membersihkan makam leluhur menjelang bulan Ramadan. Tradisi ini dilakukan secara gotong royong oleh masyarakat. Setelah membersihkan makam, dilanjutkan dengan doa bersama dan kenduri. Nyadran mengajarkan nilai menghormati leluhur dan menjaga kebersihan tempat pemakaman. Nyadran Trenggalek, atau dikenal sebagai Nyadran Dam Bagong, adalah tradisi tahunan masyarakat Trenggalek yang merupakan bentuk rasa syukur, penghormatan kepada leluhur seperti Ki Ageng Menak Sopal, dan pelestarian kearifan lokal. Inti dari tradisi ini adalah prosesi larung kepala kerbau ke Dam Bagong yang berfungsi sebagai pengatur irigasi, simbol kemakmuran dan keberkahan. Upacara adat ini dilaksanakan pada bulan Selo.</p>
+		</div>
+                            <div class="badge">🪦 Ziarah, Mengenang Jasa Menak Sopal</div>
+                            <div class="badge">Syukuran</div>
+                            
+                            <div class="content-box">
+                    <h3>Tradisi Ngitung Batih (Kec. Dongko)</h3>
+                    <div class="image-box">
+                        <img src="batih.jpg?w=400" alt="batih">
+                    </div>
+                    <p>Ngitung batih merupakan tradisi upacara adat di Trenggalek, khususnya Kecamatan Dongko, yang bertujuan menghitung jumlah anggota keluarga (batih) dan mendoakan keselamatan serta keberkahan di tahun baru hijriah. Tradisi ini melibatkan pengumpulan sesaji seperti takir plonthang, kirab budaya, dan doa bersama untuk menghormati leluhur, mempererat silaturahmi, dan menjaga nilai-nilai kekeluargaan serta gotong royong. Upacara adat Ngitung Batih merupakan bentuk simbolisasi permohonan agar warga desa senantiasa diberkahi dengan kemakmuran, kesejahteraan, dan keselamatan. Ngitung batih telah ditetapkan sebagai Warisan Budaya Tak Benda (WBTB) oleh Kemendikbudristek RI.</p>
+		</div>
+                            <div class="badge">🏆 Diakui Warisan Budaya oleh Pemerintah</div>
+                            <div class="badge">👨‍👩‍👧‍👦 Kerukunan, Kekeluargaan, Kesenian</div>
+                            
+                            <div class="content-box">
+                    <h3>Tradisi Tiban (Trenggalek)</h3>
+                    <div class="image-box">
+                        <img src="tiban.jpg?w=400" alt="tiban">
+                    </div>
+                    <p>Tiban adalah tradisi ritual perang cambuk yang dilakukan untuk meminta hujan saat kemarau panjang. Ritual ini melibatkan dua kelompok yang saling mencambuk dengan pecut dari lidi aren, diiringi musik gamelan, sebagai bagian dari kesenian dan pelestarian budaya. Selain untuk meminta hujan, Tiban juga menjadi hiburan dan ajang silaturahmi, serta dapat ditampilkan untuk acara-acara tertentu. Tiban merupakan tari atau ritual rakyat yang turun temurun menjadi bagian kebudayaan masyarakat Jawa Timur, terutama pada daerah Trenggalek, Blitar, Kediri dan Tulungagung. Tari Tiban selalu dipertujukkan saat musim kemarau. Tarian tiban adalah sebuah permintaan permohonan kepada yang maha kuasa berharap untuk diturunkanya hujan. Ada makna dalam dibalik ritual tarian tiban yaitu sebuah harapan sebuah pesan yang luhur demi lestarinya alam. Bukanlah kekerasan yang ditonjolkan melainkan nilai-nilai luhur atau sebuah pesan untuk menjaga keseimbangan alam.</p>
+		</div>
+                            <div class="warning-box">
+                                <strong>⚠️ Catatan Penting:</strong><br>
+                                Tiban bukan kekerasan! Ini adalah kesenian sekaligus ritual sakral dengan makna filosofis untuk memohon hujan dan menjaga keseimbangan alam. Nilai luhurnya adalah kepedulian terhadap lingkungan. Setelah acara tiban selesai mereka saling bermaaf-maafan dan tidak ada rasa dendam.
+                            </div>
+                            <div class="badge">🌧️ Ritual Meminta Hujan</div>
+                            <div class="badge">🎼 Kesenian</div>
+                            
+                           <div class="content-box">
+                    <h3>Tradisi Tingkeban/Mitoni</h3>
+                    <div class="image-box">
+                        <img src="mitoni.jpg?w=400" alt="mitoni">
+                    </div>
+                    <p>Tingkeban atau Mitoni adalah upacara adat Jawa untuk kehamilan tujuh bulan. Upacara ini dilakukan untuk mendoakan keselamatan ibu dan bayi. Prosesi meliputi siraman, berganti pakaian, dan memecahkan kelapa. Tingkeban sarat dengan makna filosofis dan doa untuk kelancaran persalinan.Tujuan upacara Keselamatan ibu dan bayi: Mendoakan agar proses kelahiran berjalan lancar dan bayi tidak mengalami kekurangan atau bahaya. Syukur: Sebagai ungkapan terima kasih kepada Tuhan atas karunia kehamilan. Harapan: Mengharapkan anak yang lahir akan memiliki fisik dan mental yang sehat dan sempurna (jangkep dan genep). </p>
+		</div>
+                            <div class="badge">🤰 7 Bulan</div>
+                            <div class="badge">🥥 Ritual adat agar kelahiran lancar</div>
+                        </div>
+                    `;
+                    break;
+
+                case 'rumah':
+                    content = `
+                        <div class="content-detail">
+                            <h2>🛖 RUMAH ADAT NUSANTARA</h2>
+                            
+                            <div class="content-box">
+                    <h3>Rumah Joglo (Jawa)</h3>
+                    <div class="image-box">
+                        <img src="joglo.jpg?w=400" alt="joglo">
+                    </div>
+                    <p>Joglo adalah rumah adat Jawa Tengah dengan atap berbentuk limas yang tinggi di bagian tengah. Memiliki empat tiang utama (soko guru) yang melambangkan empat arah mata angin. Rumah joglo mencerminkan filosofi keseimbangan dan keharmonisan.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Rumah Gadang (Sumatera)</h3>
+                    <div class="image-box">
+                        <img src="gadang.jpg?w=400" alt="gadang">
+                    </div>
+                    <p>Rumah Gadang adalah rumah adat Minangkabau dengan atap melengkung seperti tanduk kerbau (gonjong). Rumah ini berbentuk persegi panjang, berdiri di atas tiang-tiang kayu, dan dihiasi ukiran indah yang sarat makna budaya Minangkabau.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Rumah Betang/Lamin/Panjang (Kalimantan)</h3>
+                    <div class="image-box">
+                        <img src="betang.jpg?w=400" alt="betang">
+                    </div>
+                    <p>Betang/Lamin adalah rumah adat suku Dayak Kalimantan yang berbentuk rumah panjang. Dapat dihuni oleh 20-30 kepala keluarga dalam satu bangunan. Rumah panggung ini melambangkan kebersamaan dan gotong royong masyarakat Dayak.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Rumah Tongkonan (Sulawesi)</h3>
+                    <div class="image-box">
+                        <img src="tongkonan.jpg?w=400" alt="tongkonan">
+                    </div>
+                    <p>Tongkonan adalah rumah adat Toraja dengan atap berbentuk perahu yang melengkung. Dihiasi ukiran geometris dan tanduk kerbau di bagian depan. Tongkonan menjadi pusat kehidupan sosial dan upacara adat masyarakat Toraja.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Rumah Baileo (Maluku)</h3>
+                    <div class="image-box">
+                        <img src="baileo.jpg?w=400" alt="baileo">
+                    </div>
+                    <p>Baileo adalah rumah adat Maluku yang berfungsi sebagai balai pertemuan adat. Berbentuk rumah panggung tanpa dinding dengan atap berbentuk limas. Baileo digunakan untuk musyawarah adat dan upacara tradisional.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Rumah Honai (Papua)</h3>
+                    <div class="image-box">
+                        <img src="honai.jpg?w=400" alt="honai">
+                    </div>
+                    <p>Honai adalah rumah adat Papua berbentuk bulat seperti jamur dengan atap jerami yang tebal. Tingginya sekitar 2,5 meter dengan pintu kecil untuk menjaga kehangatan di dataran tinggi Papua yang dingin. Terdiri dari dua lantai: lantai atas untuk tidur dan lantai bawah untuk berkumpul.</p>
+                </div>
+                    `;
+                    break;
+
+                case 'pakaian':
+                    content = `
+                        <div class="content-detail">
+                            <h2>🧥 PAKAIAN ADAT NUSANTARA</h2>
+                            
+                            <div class="content-box">
+                    <h3>Kebaya dan Beskap (Jawa)</h3>
+                    <div class="image-box">
+                        <img src="beskap.jpg?w=400" alt="beskap">
+                    </div>
+                    <p>Kebaya adalah pakaian adat wanita Jawa berupa atasan berbahan tipis dengan kancing di bagian depan, dipadukan dengan kain jarik. Beskap adalah pakaian pria berupa jas dengan kancing di depan, dilengkapi blangkon dan keris. Melambangkan keanggunan dan kesopanan budaya Jawa.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Bundo Kanduang (Minangkabau, Sumatera Barat)</h3>
+                    <div class="image-box">
+                        <img src="bundo.jpg" width="200" height="150" alt="bundo">
+                    </div>
+                    <p>Bundo Kanduang adalah pakaian adat wanita Minangkabau dengan baju kurung berwarna cerah, songket, dan tingkuluak (penutup kepala berbentuk tanduk kerbau). Pria mengenakan teluk belanga dengan deta (kopiah). Warna-warna cerah melambangkan kegembiraan dan kehormatan.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Pakaian Dayak (Kalimantan)</h3>
+                    <div class="image-box">
+                        <img src="dayak.jpg" width="200" height="150" alt="dayak">
+                    </div>
+                    <p>Pakaian adat Dayak terbuat dari kulit kayu, kain tenun, dan dihiasi manik-manik, bulu burung enggang, serta taring babi hutan. Pria mengenakan cawat dan rompi, wanita mengenakan kain sarung dan baju tanpa lengan. Aksesoris seperti mandau dan beliong menunjukkan status sosial.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Baju Bodo (Sulawesi Selatan)</h3>
+                    <div class="image-box">
+                        <img src="bodo.jpg?w=400" alt="bodo">
+                    </div>
+                    <p>Baju Bodo adalah pakaian adat wanita Bugis-Makassar berbentuk persegi dengan lengan pendek dan lebar. Warna pakaian menunjukkan tingkat sosial pemakainya. Dilengkapi dengan sarung sutra dan aksesoris emas. Sederhana namun elegan, mencerminkan kepribadian wanita Sulawesi Selatan.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Pakaian Adat Maluku</h3>
+                    <div class="image-box">
+                        <img src="maluku.jpg?w=400" alt="maluku">
+                    </div>
+                    <p>Pakaian adat Maluku untuk wanita berupa kebaya dengan kain sarung dan selendang. Pria mengenakan kemeja putih dengan celana panjang hitam dan ikat pinggang merah. Dilengkapi dengan salele (topi khas) dan aksesoris dari kerang dan mutiara, mencerminkan kekayaan laut Maluku.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Koteka (Papua)</h3>
+                    <div class="image-box">
+                        <img src="koteka.jpg?w=400" alt="koteka">
+                    </div>
+                    <p>Koteka adalah pakaian tradisional pria Papua terbuat dari kulit labu kering. Wanita mengenakan rok rumbai dari serat tumbuhan. Tubuh dihiasi dengan cat dari tanah dan arang, serta aksesoris dari bulu burung cenderawasih, tulang, dan gigi babi. Mencerminkan kesederhanaan hidup harmonis dengan alam.</p>
+                </div>
+                    `;
+                    break;
+
+                case 'lagu':
+                    content = `
+                        <div class="content-detail">
+                            <h2>🎵 LAGU DAERAH NUSANTARA</h2>
+                            
+                            <div class="content-box">
+                    <h3>Jawa - Gundhul Pacul</h3>
+                    <p><strong>Lirik:</strong> Gundhul gundhul pacul cul, gembelengan. Nyunggi nyunggi wakul kul, gembelengan...</p>
+                    <p><strong>Makna:</strong> Lagu tentang kepala botak yang membawa cangkul dan bakul, mengajarkan nilai kerja keras dan kejujuran.</p>
+                    <audio controls style="width: 100%; margin-top: 10px;">
+                        <source src="gundulpacul.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+
+                <div class="content-box">
+                    <h3>Sumatera - Sing Sing So</h3>
+                    <p><strong>Lirik:</strong> Sing sing so, sing sing so, butet do ho inganan so...</p>
+                    <p><strong>Makna:</strong> Lagu dari Tapanuli yang menceritakan kerinduan dan keindahan alam Sumatera.</p>
+                    <audio controls style="width: 100%; margin-top: 10px;">
+                        <source src="singsingso.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+
+                <div class="content-box">
+                    <h3>Kalimantan - Ampar-Ampar Pisang</h3>
+                    <p><strong>Lirik:</strong> Ampar-ampar pisang, pisangku balum masak. Masak sabigi dihurung bari-bari...</p>
+                    <p><strong>Makna:</strong> Lagu dari Kalimantan Selatan tentang pisang yang dijemur, mengajarkan kesabaran dan kerja keras.</p>
+                    <audio controls style="width: 100%; margin-top: 10px;">
+                        <source src="amparampar.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+
+                <div class="content-box">
+                    <h3>Sulawesi - Anging Mammiri</h3>
+                    <p><strong>Lirik:</strong> Anging mammiri, anging mammiri, pa'rasangang langi...</p>
+                    <p><strong>Makna:</strong> Lagu dari Sulawesi Selatan tentang angin sepoi-sepoi yang menyejukkan, menggambarkan keindahan alam Makassar.</p>
+                    <audio controls style="width: 100%; margin-top: 10px;">
+                        <source src="angingmamiri.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+
+                <div class="content-box">
+                    <h3>Maluku - Rasa Sayange</h3>
+                    <p><strong>Lirik:</strong> Rasa sayange, rasa sayang sayange. Eh lihat nona jauh, rasa sayang sayange...</p>
+                    <p><strong>Makna:</strong> Lagu yang mengungkapkan rasa sayang dan cinta kepada tanah air serta sesama.</p>
+                    <audio controls style="width: 100%; margin-top: 10px;">
+                        <source src="rasasayange.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+
+                <div class="content-box">
+                    <h3>Papua - Apuse</h3>
+                    <p><strong>Lirik:</strong> Apuse kokon dao, yarabe soren doreri wa...</p>
+                    <p><strong>Makna:</strong> Lagu tentang burung cenderawasih yang cantik, melambangkan keindahan Papua dan kecintaan pada tanah kelahiran.</p>
+                    <audio controls style="width: 100%; margin-top: 10px;">
+                        <source src="apuse.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+
+		<div class="content-box">
+                    <h3>Jawa Timur - Rek Ayo Rek</h3>
+                    <p><strong>Lirik:</strong> Rek ayo rek, mlaku mlaku neng Tunjungan...</p>
+                    <p><strong>Makna:</strong> Lagu tentang memanfaatkan waktu luang dengan jalan-jalan dan beraktifitas, jangan melamun saja di rumah.</p>
+                    <audio controls style="width: 100%; margin-top: 10px;">
+                        <source src="rekayorek.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+
+		<div class="content-box">
+                    <h3>Jawa Timur(Trenggalek) - Kutho Trenggalek</h3>
+                    <p><strong>Lirik:</strong> Kutho Trenggalek, Kutho Trenggalek, kinubengan gunung-gunung, tepung gelang bumine...</p>
+                    <p><strong>Makna:</strong> Lagu tentang letak geografis Kota Trenggalek yang subur makmur .</p>
+                    <audio controls style="width: 100%; margin-top: 10px;">
+                        <source src="trenggalek.mp3" type="audio/mpeg">
+                    </audio>
+                </div>
+                    `;
+                    break;
+
+                case 'tarian':
+                    content = `
+                        <div class="content-detail">
+                            <h2>🪭 TARIAN DAERAH NUSANTARA</h2>
+                            
+                            <div class="content-box">
+                    <h3>Tari Serimpi (Jawa)</h3>
+                    <div class="image-box">
+                        <img src="tariserimpi.jpg?w=400" alt="tariserimpi">
+                    </div>
+                    <p>Tari Serimpi berasal dari Keraton Yogyakarta yang ditarikan oleh empat penari wanita. Gerakan lemah gemulai dengan kostum batik dan aksesoris emas. Melambangkan keanggunan, kesopanan, dan keharmonisan.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Tari Piring (Sumatera)</h3>
+                    <div class="image-box">
+                        <img src="taripiring.jpg?w=400" alt="taripiring">
+                    </div>
+                    <p>Tari Piring dari Minangkabau menampilkan penari memegang piring di kedua tangan sambil bergerak lincah. Awalnya sebagai tarian persembahan syukur atas hasil panen. Gerakan dinamis mencerminkan keceriaan masyarakat Minang.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Tari Gong (Kalimantan)</h3>
+                    <div class="image-box">
+                        <img src="tarigong.jpg?w=400" alt="tarigong">
+                    </div>
+                    <p>Tari Gong adalah tarian adat Dayak untuk menyambut tamu kehormatan. Penari mengenakan pakaian tradisional dengan aksesoris bulu burung enggang. Diiringi musik gong dan mengekspresikan kegembiraan dan penghormatan.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Tari Ma'gellu (Sulawesi)</h3>
+                    <div class="image-box">
+                        <img src="tarimagelu.jpg?w=400" alt="tarimagelu">
+                    </div>
+                    <p>Tari Ma'gellu dari Toraja ditampilkan saat upacara adat dengan gerakan tangan yang dinamis. Penari membentuk lingkaran sambil bernyanyi. Melambangkan kegembiraan dan kebersamaan masyarakat Toraja.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Tari Cakalele (Maluku)</h3>
+                    <div class="image-box">
+                        <img src="taricakalele.jpg?w=400" alt="taricakalele">
+                    </div>
+                    <p>Tari Cakalele adalah tarian perang dari Maluku yang menggambarkan keberanian prajurit. Penari pria membawa parang dan perisai dengan gerakan tegas dan energik. Melambangkan semangat juang dan patriotisme.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Tari Yospan (Papua)</h3>
+                    <div class="image-box">
+                        <img src="tariyospan.jpg?w=400" alt="tariyospan">
+                    </div>
+                    <p>Tari Yospan adalah tarian pergaulan masyarakat Papua yang menggabungkan gerakan tradisional dengan modern. Ditarikan secara berpasangan dengan gerakan sederhana namun gembira. Mencerminkan keramahan masyarakat Papua.</p>
+                </div>
+
+                    `;
+                    break;
+
+                case 'musik':
+                    content = `
+                        <div class="content-detail">
+                            <h2>🪘 ALAT MUSIK DAERAH NUSANTARA</h2>
+                            
+                            <div class="content-box">
+                    <h3>Gamelan (Jawa)</h3>
+                    <div class="image-box">
+                        <img src="gamelan.jpg?w=400" alt="gamelan">
+                    </div>
+                    <p>Gamelan adalah ensembel musik tradisional Jawa yang terdiri dari berbagai instrumen seperti gong, kenong, saron, bonang, kendang, dan gender. Menghasilkan musik yang harmonis dan sakral, sering mengiringi wayang dan tarian.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Saluang (Sumatera)</h3>
+                    <div class="image-box">
+                        <img src="saluang.jpg?w=400" alt="saluang">
+                    </div>
+                    <p>Saluang adalah alat musik tiup dari bambu khas Minangkabau. Berbentuk seruling dengan empat lubang nada. Menghasilkan suara merdu yang sering mengiringi lagu-lagu daerah Sumatera Barat.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Sape (Kalimantan)</h3>
+                    <div class="image-box">
+                        <img src="sape.jpg?w=400" alt="sape">
+                    </div>
+                    <p>Sape adalah alat musik petik tradisional Dayak berbentuk seperti gitar dengan 3-4 senar. Terbuat dari kayu pilihan dengan ukiran khas. Digunakan dalam upacara adat dan menghasilkan nada yang khas dan menenangkan.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Kolintang (Sulawesi)</h3>
+                    <div class="image-box">
+                        <img src="kolintang.jpg?w=400" alt="kolintang">
+                    </div>
+                    <p>Kolintang adalah alat musik pukul dari Minahasa, Sulawesi Utara. Terdiri dari bilah-bilah kayu yang disusun berurutan sesuai nada. Dimainkan dengan pemukul kayu dan menghasilkan suara yang merdu dan ceria.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Tifa </h3>
+                    <div class="image-box">
+                        <img src="tifa.jpg?w=400" alt="tifa">
+                    </div>
+                    <p>Tifa adalah alat musik pukul berbentuk tabung dari Maluku dan Papua. Terbuat dari kayu dengan membran kulit hewan di salah satu ujungnya. Menghasilkan bunyi yang khas untuk mengiringi tarian dan upacara adat.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Pikon (Papua)</h3>
+                    <div class="image-box">
+                        <img src="pikon.jpg?w=400" alt="pikon">
+                    </div>
+                    <p>Pikon adalah alat musik tiup tradisional Papua terbuat dari bambu. Berbentuk seperti terompet dengan lubang tiup di ujung. Digunakan untuk memanggil warga saat upacara adat atau sebagai alat komunikasi.</p>
+                </div>
+                    `;
+                    break;
+
+                case 'budaya':
+                    content = `
+                        <div class="content-detail">
+                            <h2>⚱️ BUDAYA ADAT & MAKANAN KHAS</h2>
+                            
+                            <div class="content-box">
+                    <h3>Jawa</h3>
+                    <p><strong>Kebiasaan Adat:</strong></p>
+                    <ul>
+                        <li>Gotong royong dalam berbagai kegiatan</li>
+                        <li>Sungkem kepada orang tua saat hari raya</li>
+                        <li>Tepo seliro (tenggang rasa) dalam bergaul</li>
+                        <li>Nyekar atau ziarah ke makam leluhur</li>
+                    </ul>
+                    <p><strong>Makanan Khas:</strong> Gudeg, Rawon, Soto Lamongan, Pecel, Tumpeng, Klepon, Onde-onde, Getuk. Masyarakat  Kampung Adat Cireundeu, Kota Cimahi memiliki tradisi untuk memakan makanan pokok dari singkong. Masyarakatnya memakan  rasi (beras singkong) sebagai makanan pokok.Di Jawa Barat kue tersebut bernama klepon. Di Sumatra  Barat disebut onde-onde. Ini adalah salah satu contoh  keragaman budaya yang patut kita syukuri. Masyarakat  Jawa  pada  umumnya  memiliki  produk  khas  masyarakat setempat yang digunakan sebagai hasil pertanian. Misalnya, nasi tumpeng dengan  berbagai lauk pauk yang  menjadi  simbol  ungkapan  rasa  syukur atas   kebahagiaan.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Sumatera</h3>
+                    <p><strong>Kebiasaan Adat:</strong></p>
+                    <ul>
+                        <li>Sistem matrilineal (garis keturunan ibu)</li>
+                        <li>Musyawarah dalam mengambil keputusan</li>
+                        <li>Manjapuik marapulai (menjemput pengantin pria)</li>
+                        <li>Batagak penghulu (pengangkatan pemimpin)</li>
+                    </ul>
+                    <p><strong>Makanan Khas:</strong> Rendang, Gulai, Sate Padang, Pempek, Bika Ambon, Kue Lapis Legit.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Kalimantan</h3>
+                    <p><strong>Kebiasaan Adat:</strong></p>
+                    <ul>
+                        <li>Hidup berkelompok dalam rumah panjang</li>
+                        <li>Upacara Tiwah untuk menghormati arwah leluhur</li>
+                        <li>Sistem perladangan berpindah yang berkelanjutan</li>
+                        <li>Menyimpan tengkorak nenek moyang sebagai penghormatan</li>
+                    </ul>
+                    <p><strong>Makanan Khas:</strong> Juhu Singkah, Soto Banjar, Amplang, Kue Cucur, Ikan Patin Masak Tempoyak.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Sulawesi</h3>
+                    <p><strong>Kebiasaan Adat:</strong></p>
+                    <ul>
+                        <li>Upacara Rambu Solo (upacara kematian megah)</li>
+                        <li>Siri' (harga diri) yang dijunjung tinggi</li>
+                        <li>Mapalus (gotong royong bergiliran)</li>
+                        <li>Menghormati ma'nene (upacara membersihkan jenazah)</li>
+                    </ul>
+                    <p><strong>Makanan Khas:</strong> Coto Makassar, Konro, Pallu Basa, Kapurung, Bagea, Es Pisang Ijo.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Maluku</h3>
+                    <p><strong>Kebiasaan Adat:</strong></p>
+                    <ul>
+                        <li>Tradisi Pela dan Gandong (persaudaraan antar negeri)</li>
+                        <li>Sistem Sasi untuk menjaga kelestarian alam</li>
+                        <li>Upacara adat Panas Pela</li>
+                        <li>Hidup rukun antar agama dengan toleransi tinggi</li>
+                    </ul>
+                    <p><strong>Makanan Khas:</strong> Papeda, Ikan Kuah Pala Banda, Kohu-kohu, Sagu Lempeng, Gohu Ikan.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Papua</h3>
+                    <p><strong>Kebiasaan Adat:</strong></p>
+                    <ul>
+                        <li>Sistem Noken untuk membawa barang</li>
+                        <li>Upacara Bakar Batu untuk acara besar</li>
+                        <li>Hormat pada tetua dan pemimpin suku</li>
+                        <li>Hidup harmonis dengan alam dan hutan</li>
+                    </ul>
+                    <p><strong>Makanan Khas:</strong> Papeda Papua, Udang Karang, Ikan Bakar Manokwari, Sagu Bakar, Aunu Senebre.</p>
+                </div>
+                    `;
+                    break;
+            }
+
+            detailMateri.innerHTML = content + `
+                <div class="action-buttons">
+                    <button class="back-btn" onclick="backToMateriMenu()" style="margin: 0; flex: 1;">⬅️ MENU MATERI</button>
+                    <button class="back-btn" onclick="backToMenu()" style="margin: 0; flex: 1; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">🏠 MENU UTAMA</button>
+                </div>
+            `;
+            detailMateri.classList.remove('hidden');
+            detailMateri.classList.add('fade-in');
+            history.push('detailMateri');
+            window.history.pushState({}, '');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function backToMateriMenu() {
+            document.getElementById('detailMateri').classList.add('hidden');
+            document.getElementById('materiSection').classList.remove('hidden');
+            document.getElementById('materiSection').classList.add('fade-in');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function backToMenu() {
+            hideAllSections();
+            document.getElementById('mainMenu').classList.remove('hidden');
+            document.getElementById('mainMenu').classList.add('fade-in');
+            history = ['mainMenu'];
+            currentSection = 'mainMenu';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Match Game - Diperbanyak soal
+        const matchPairs = [
+            {left: 'Grebeg Selo', right: 'Trenggalek'},
+            {left: 'Larung Sembonyo', right: 'Pantai Prigi'},
+            {left: 'Ngitung Batih', right: 'Dongko'},
+            {left: 'Tradisi Tiban', right: 'Ritual Hujan'},
+            {left: 'Sasi', right: 'Maluku'},
+            {left: 'Bebie', right: 'Sumatera Selatan'},
+            {left: 'Cuci Negeri', right: 'Ambon'},
+            {left: 'Rumah Gadang', right: 'Sumatera Barat'},
+            {left: 'Tongkonan', right: 'Sulawesi'},
+            {left: 'Honai', right: 'Papua'},
+            {left: 'Rumah Betang', right: 'Kalimantan'},
+            {left: 'Joglo', right: 'Jawa'},
+            {left: 'Baileo', right: 'Maluku'},
+            {left: 'Gamelan', right: 'Jawa'},
+            {left: 'Tifa', right: 'Maluku & Papua'},
+            {left: 'Sasando', right: 'NTT'},
+            {left: 'Kolintang', right: 'Sulawesi'},
+            {left: 'Angklung', right: 'Jawa Barat'},
+            {left: 'Rendang', right: 'Minangkabau'},
+            {left: 'Papeda', right: 'Maluku & Papua'},
+            {left: 'Gudeg', right: 'Yogyakarta'},
+            {left: 'Coto Makassar', right: 'Sulawesi'},
+            {left: 'Soto Banjar', right: 'Kalimantan'},
+            {left: 'Tari Saman', right: 'Aceh'},
+            {left: 'Tari Piring', right: 'Minangkabau'},
+            {left: 'Tari Kecak', right: 'Bali'},
+            {left: 'Tari Jaipong', right: 'Jawa Barat'},
+            {left: 'Tari Tor-Tor', right: 'Batak'},
+            {left: 'Kebaya', right: 'Pakaian Jawa'},
+            {left: 'Baju Bodo', right: 'Sulawesi Selatan'}
+        ];
+
+        function startMatchGame() {
+            // Hide game section, show match game
+            document.getElementById('gameSection').classList.add('hidden');
+            
+            let selectedPairs = matchPairs.sort(() => Math.random() - 0.5).slice(0, 6);
+            let leftItems = selectedPairs.map(p => p.left).sort(() => Math.random() - 0.5);
+            let rightItems = selectedPairs.map(p => p.right).sort(() => Math.random() - 0.5);
+            
+            let selected = [];
+            let matched = [];
+            let correctScore = 0;
+            let wrongScore = 0;
+            
+            const matchGame = document.getElementById('matchGame');
+            let html = `
+                <h2 style="color: #667eea; font-size: 24px; margin-bottom: 20px;">🎯 GAME MENJODOHKAN</h2>
+                <div class="content-detail">
+                    <div class="info-box">
+                        <strong>📋 Cara Bermain:</strong><br>
+                        1. Pilih satu item dari kolom KIRI<br>
+                        2. Kemudian pilih pasangannya di kolom KANAN<br>
+                        3. Jika benar, akan berubah warna hijau<br>
+                        4. Jika salah, akan tercatat sebagai kesalahan!
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; background: #f8f9fa; padding: 15px; border-radius: 10px; margin: 15px 0;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 16px; color: #43e97b; font-weight: bold;">✅ BENAR</div>
+                            <div style="font-size: 28px; color: #43e97b; font-weight: bold;"><span id="correctScore">0</span></div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 16px; color: #ff6b6b; font-weight: bold;">❌ SALAH</div>
+                            <div style="font-size: 28px; color: #ff6b6b; font-weight: bold;"><span id="wrongScore">0</span></div>
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0;">
+                        <div>
+                            <h3 style="text-align: center; color: #667eea; font-size: 18px; margin-bottom: 15px;">📝 KOLOM KIRI</h3>
+                            ${leftItems.map((item, idx) => `
+                                <div class="word-item" data-side="left" data-value="${item}" data-idx="${idx}" style="margin-bottom: 10px;">${item}</div>
+                            `).join('')}
+                        </div>
+                        <div>
+                            <h3 style="text-align: center; color: #f5576c; font-size: 18px; margin-bottom: 15px;">✅ KOLOM KANAN</h3>
+                            ${rightItems.map((item, idx) => `
+                                <div class="word-item" data-side="right" data-value="${item}" data-idx="${idx}" style="margin-bottom: 10px;">${item}</div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <div id="matchResult" style="margin-top: 20px; font-size: 18px; font-weight: bold; text-align: center;"></div>
+                </div>
+                <div class="action-buttons" style="margin-top: 20px;">
+                    <button class="back-btn" onclick="retryMatchGame()" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); margin: 0; flex: 1;">🔄 MAIN LAGI</button>
+                    <button class="back-btn" onclick="backToGameMenu()" style="margin: 0; flex: 1;">⬅️ MENU GAME</button>
+                    <button class="back-btn" onclick="backToMenu()" style="margin: 0; flex: 1; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">🏠 MENU UTAMA</button>
+                </div>
+            `;
+            
+            matchGame.innerHTML = html;
+            matchGame.classList.remove('hidden');
+            matchGame.classList.add('fade-in');
+            history.push('matchGame');
+            window.history.pushState({}, '');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            setTimeout(() => {
+                document.querySelectorAll('.word-item').forEach(item => {
+                    item.addEventListener('click', function() {
+                        if (this.classList.contains('matched')) return;
+                        
+                        if (selected.length === 0) {
+                            this.classList.add('selected');
+                            selected.push(this);
+                        } else if (selected.length === 1) {
+                            if (selected[0].dataset.side === this.dataset.side) {
+                                selected[0].classList.remove('selected');
+                                this.classList.add('selected');
+                                selected = [this];
+                                return;
+                            }
+                            
+                            this.classList.add('selected');
+                            selected.push(this);
+                            
+                            const pair = selectedPairs.find(p => 
+                                (p.left === selected[0].dataset.value && p.right === selected[1].dataset.value) ||
+                                (p.right === selected[0].dataset.value && p.left === selected[1].dataset.value)
+                            );
+                            
+                            if (pair) {
+                                setTimeout(() => {
+                                    selected[0].classList.remove('selected');
+                                    selected[1].classList.remove('selected');
+                                    selected[0].classList.add('matched');
+                                    selected[1].classList.add('matched');
+                                    matched.push(...selected);
+                                    selected = [];
+                                    correctScore++;
+                                    
+                                    document.getElementById('correctScore').textContent = correctScore;
+                                    document.getElementById('matchResult').innerHTML = '✅ <span style="color: #43e97b;">BENAR!</span>';
+                                    setTimeout(() => {
+                                        document.getElementById('matchResult').innerHTML = '';
+                                    }, 1000);
+                                    
+                                    if (matched.length === selectedPairs.length * 2) {
+                                        document.getElementById('matchResult').innerHTML = `
+                                            🎉 <span style="color: #43e97b;">SELAMAT! SEMUA PASANGAN BENAR!</span><br>
+                                            <span style="font-size: 16px;">Skor Akhir: ${correctScore} Benar, ${wrongScore} Salah</span>
+                                        `;
+                                    }
+                                }, 300);
+                            } else {
+                                wrongScore++;
+                                document.getElementById('wrongScore').textContent = wrongScore;
+                                
+                                setTimeout(() => {
+                                    selected[0].classList.add('wrong-match');
+                                    selected[1].classList.add('wrong-match');
+                                    
+                                    setTimeout(() => {
+                                        selected[0].classList.remove('wrong-match');
+                                        selected[1].classList.remove('wrong-match');
+                                        selected.forEach(s => s.classList.remove('selected'));
+                                        selected = [];
+                                    }, 500);
+                                    
+                                    document.getElementById('matchResult').innerHTML = '❌ <span style="color: #ff6b6b;">Salah! Coba lagi!</span>';
+                                    setTimeout(() => {
+                                        document.getElementById('matchResult').innerHTML = '';
+                                    }, 1500);
+                                }, 300);
+                            }
+                        }
+                    });
+                });
+            }, 100);
+        }
+
+        function retryMatchGame() {
+            startMatchGame();
+        }
+
+        function backToGameMenu() {
+            document.getElementById('matchGame').classList.add('hidden');
+            document.getElementById('guessGame').classList.add('hidden');
+            document.getElementById('gameSection').classList.remove('hidden');
+            document.getElementById('gameSection').classList.add('fade-in');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Guess Game - Diperbanyak soal
+        const guessWords = [
+            {word: 'GAMELAN', hint: 'Alat musik tradisional Jawa yang terdiri dari berbagai instrumen perkusi'},
+            {word: 'RENDANG', hint: 'Masakan daging dengan bumbu rempah khas Minangkabau yang terkenal di dunia'},
+            {word: 'TONGKONAN', hint: 'Rumah adat Toraja berbentuk perahu dengan atap melengkung unik'},
+            {word: 'BATIK', hint: 'Kain tradisional Indonesia dengan motif khas yang dibuat menggunakan lilin'},
+            {word: 'HONAI', hint: 'Rumah adat Papua berbentuk bulat seperti jamur untuk menghangatkan suhu'},
+            {word: 'TUMPENG', hint: 'Nasi kuning berbentuk kerucut sebagai simbol rasa syukur masyarakat Jawa'},
+            {word: 'KEBAYA', hint: 'Pakaian adat wanita Jawa yang terbuat dari kain tipis dengan bordir halus'},
+            {word: 'PAPEDA', hint: 'Bubur sagu khas Maluku dan Papua yang dimakan dengan kuah ikan kuning'},
+            {word: 'ANGKLUNG', hint: 'Alat musik dari bambu khas Jawa Barat yang dimainkan dengan digoyangkan'},
+            {word: 'WAYANG', hint: 'Pertunjukan boneka kulit khas Jawa yang menceritakan kisah epik pewayangan'},
+            {word: 'TIFA', hint: 'Alat musik perkusi berbentuk gendang khas Maluku dan Papua dengan ukiran'},
+            {word: 'GADANG', hint: 'Rumah adat Minangkabau dengan atap berbentuk tanduk kerbau yang ikonik'},
+            {word: 'BETANG', hint: 'Rumah panjang khas Dayak Kalimantan yang dihuni bersama oleh beberapa keluarga'},
+            {word: 'SAMAN', hint: 'Tarian dari Aceh yang ditarikan secara berkelompok dengan gerakan kompak'},
+            {word: 'PIRING', hint: 'Tarian Minangkabau dengan properti piring yang dimainkan dengan lincah'},
+            {word: 'SASANDO', hint: 'Alat musik petik khas NTT yang terbuat dari bambu dan daun lontar'},
+            {word: 'KOLINTANG', hint: 'Alat musik perkusi dari kayu khas Minahasa Sulawesi Utara'},
+            {word: 'GUDEG', hint: 'Masakan nangka muda dengan santan yang menjadi ikon kuliner Yogyakarta'},
+            {word: 'KETUPAT', hint: 'Makanan dari nasi yang dibungkus janur kelapa berbentuk segi empat'},
+            {word: 'KUPATAN', hint: 'Tradisi perayaan 7 hari setelah Idul Fitri dengan makna ngaku lepat'},
+            {word: 'NYADRAN', hint: 'Tradisi membersihkan makam leluhur menjelang bulan Ramadan secara gotong royong'},
+            {word: 'TIBAN', hint: 'Ritual perang cambuk di Trenggalek untuk meminta hujan saat kemarau panjang'},
+            {word: 'GREBEG', hint: 'Tradisi tahunan di Trenggalek pada bulan Selo dalam kalender Jawa'},
+            {word: 'PRIGI', hint: 'Pantai di Trenggalek tempat upacara Larung Sembonyo untuk menghormati laut'}
+        ];
+
+        function startGuessGame() {
+            // Hide game section, show guess game
+            document.getElementById('gameSection').classList.add('hidden');
+            
+            const randomWord = guessWords[Math.floor(Math.random() * guessWords.length)];
+            let guessedLetters = [];
+            let wrongGuesses = 0;
+            const maxWrong = 6;
+            
+            const guessGame = document.getElementById('guessGame');
+            
+            function renderGame() {
+                const isGameOver = wrongGuesses >= maxWrong;
+                const isWon = randomWord.word.split('').every(l => guessedLetters.includes(l));
+                
+                let html = `
+                    <h2 style="color: #667eea; font-size: 24px; margin-bottom: 20px;">🔤 GAME TEBAK KATA</h2>
+                    <div class="content-detail">
+                        <div class="hint-box">
+                            <strong>💡 Petunjuk:</strong> ${randomWord.hint}
+                        </div>
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                            <div style="display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
+                                ${randomWord.word.split('').map(letter => `
+                                    <div style="width: 35px; height: 45px; border: 3px solid ${isWon || isGameOver ? '#43e97b' : '#667eea'}; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; color: ${isWon || isGameOver ? '#43e97b' : '#667eea'}; background: white;">
+                                        ${(guessedLetters.includes(letter) || isGameOver || isWon) ? letter : ''}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div style="text-align: center; margin: 20px 0;">
+                            <div style="display: inline-block; background: ${wrongGuesses >= maxWrong / 2 ? '#ff6b6b' : '#43e97b'}; color: white; padding: 12px 25px; border-radius: 25px; font-size: 18px; font-weight: bold;">
+                                ❤️ Nyawa: ${maxWrong - wrongGuesses} / ${maxWrong}
+                            </div>
+                        </div>
+                        <div style="margin: 20px 0;">
+                            <p style="text-align: center; font-size: 16px; color: #666; margin-bottom: 15px;"><strong>Pilih Huruf:</strong></p>
+                            <div class="keyboard">
+                                ${'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(letter => `
+                                    <div class="key ${guessedLetters.includes(letter) || isGameOver || isWon ? 'used' : ''}" data-letter="${letter}">${letter}</div>
+                                `).join('')}
+                            </div>
+                        </div>
+                        <div id="guessResult" style="margin-top: 20px; font-size: 20px; font-weight: bold; text-align: center;"></div>
+                    </div>
+                    <div class="action-buttons" style="margin-top: 20px;">
+                        <button class="back-btn" onclick="retryGuessGame()" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); margin: 0; flex: 1;">🔄 MAIN LAGI</button>
+                        <button class="back-btn" onclick="backToGameMenu()" style="margin: 0; flex: 1;">⬅️ MENU GAME</button>
+                        <button class="back-btn" onclick="backToMenu()" style="margin: 0; flex: 1; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">🏠 MENU UTAMA</button>
+                    </div>
+                `;
+                
+                guessGame.innerHTML = html;
+                
+                if (isGameOver) {
+                    document.getElementById('guessResult').innerHTML = `
+                        ❌ <span style="color: #ff6b6b;">GAME OVER!</span><br>
+                        <span style="font-size: 18px;">Kata yang benar: <strong style="color: #43e97b;">${randomWord.word}</strong></span>
+                    `;
+                } else if (isWon) {
+                    document.getElementById('guessResult').innerHTML = `
+                        🎉 <span style="color: #43e97b;">SELAMAT! KAMU BERHASIL!</span><br>
+                        <span style="font-size: 18px;">Kata: <strong style="color: #43e97b;">${randomWord.word}</strong></span>
+                    `;
+                }
+                
+                if (!isGameOver && !isWon) {
+                    document.querySelectorAll('.key:not(.used)').forEach(key => {
+                        key.addEventListener('click', function() {
+                            const letter = this.dataset.letter;
+                            if (guessedLetters.includes(letter)) return;
+                            
+                            guessedLetters.push(letter);
+                            
+                            if (!randomWord.word.includes(letter)) {
+                                wrongGuesses++;
+                            }
+                            
+                            renderGame();
+                        });
+                    });
+                }
+            }
+            
+            guessGame.classList.remove('hidden');
+            guessGame.classList.add('fade-in');
+            history.push('guessGame');
+            window.history.pushState({}, '');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            renderGame();
+        }
+
+        function retryGuessGame() {
+            startGuessGame();
+        }
+
+        // Quiz Section
+        const quizQuestions = [
+            {
+                stimulus: "Pak Budi seorang guru yang mengajarkan tentang kearifan lokal kepada murid-muridnya. Ia menjelaskan bahwa di Maluku dan Papua ada tradisi larangan mengambil sumber daya alam tertentu selama beberapa waktu. Tradisi ini dilakukan untuk menjaga ekosistem agar tidak rusak.",
+                question: "Berdasarkan penjelasan Pak Budi, tradisi apakah yang dimaksud dan mengapa tradisi tersebut penting untuk dilestarikan?",
+                options: [
+                    "Tradisi Sasi, penting karena mengatur pemanfaatan sumber daya alam agar tetap lestari dan berkelanjutan untuk generasi mendatang",
+                    "Tradisi Bebie, penting karena mengajarkan masyarakat untuk bekerja sama dalam mengolah hasil pertanian dengan efisien",
+                    "Tradisi Grebeg, penting karena menunjukkan rasa syukur masyarakat kepada Tuhan atas hasil panen yang melimpah ruah",
+                    "Tradisi Nyadran, penting karena mengajarkan masyarakat untuk selalu menghormati leluhur dan menjaga kebersihan lingkungan"
+                ],
+                answer: 0
+            },
+            {
+                stimulus: "Desa Soya di Ambon setiap tahun mengadakan upacara membersihkan desa secara bersama-sama pada minggu kedua bulan Desember. Seluruh warga tanpa terkecuali ikut berpartisipasi dalam kegiatan ini, mulai dari anak-anak hingga orang tua.",
+                question: "Nilai kearifan lokal apa yang dapat dipelajari dari kegiatan Cuci Negeri Soya tersebut?",
+                options: [
+                    "Nilai modernisasi dalam pengelolaan kebersihan dengan menggunakan alat-alat canggih dan teknologi terkini yang efisien",
+                    "Nilai individualisme dan kemandirian setiap warga dalam mengelola kebersihan rumah tangga masing-masing dengan baik",
+                    "Nilai kompetisi antar keluarga untuk berlomba-lomba membersihkan lingkungan agar mendapat penghargaan dari pemerintah",
+                    "Nilai gotong royong, persatuan, dan persaudaraan dalam menjaga kebersihan lingkungan bersama-sama untuk kepentingan bersama"
+                ],
+                answer: 3
+            },
+            {
+                stimulus: "Siti belajar tentang rumah adat Minangkabau yang memiliki atap berbentuk seperti tanduk kerbau. Guru menjelaskan bahwa bentuk atap ini bukan tanpa makna, melainkan memiliki filosofi mendalam terkait dengan adat dan budaya masyarakat Minangkabau.",
+                question: "Mengapa bentuk atap Rumah Gadang dibuat menyerupai tanduk kerbau dan apa makna filosofisnya?",
+                options: [
+                    "Melambangkan kekuatan fisik masyarakat Minangkabau dalam berperang melawan penjajah dan mempertahankan wilayah adat mereka",
+                    "Melambangkan kemenangan dalam pertempuran kerbau legendaris dan mencerminkan sistem adat matrilineal yang dijunjung tinggi masyarakat Minangkabau",
+                    "Melambangkan kepemilikan hewan ternak kerbau yang banyak sebagai simbol kemakmuran dan kesejahteraan keluarga besar",
+                    "Melambangkan keindahan alam Sumatera Barat yang memiliki banyak kerbau liar hidup bebas di padang rumput yang luas"
+                ],
+                answer: 1
+            },
+            {
+                stimulus: "Dalam upacara Tingkeban (Mitoni), ibu hamil 7 bulan menjalani beberapa prosesi seperti siraman, berganti kain tujuh kali, dan memecahkan kelapa. Setiap prosesi memiliki makna dan doa khusus.",
+                question: "Apa tujuan utama dari upacara Tingkeban dan nilai budaya apa yang terkandung di dalamnya?",
+                options: [
+                    "Menghibur ibu hamil agar tidak stres dengan berbagai hiburan dan pertunjukan seni tradisional yang menarik sepanjang hari",
+                    "Memamerkan kekayaan keluarga kepada tetangga dengan mengadakan pesta besar yang meriah dan mengundang banyak tamu terhormat",
+                    "Mendoakan keselamatan ibu dan bayi, menunjukkan rasa syukur, serta harapan anak lahir sehat sempurna dengan nilai spiritual dan kebersamaan keluarga",
+                    "Menentukan jenis kelamin bayi yang akan dilahirkan melalui ritual tradisional dengan cara memecahkan kelapa secara khusus"
+                ],
+                answer: 2
+            },
+            {
+                stimulus: "Andi mengamati bahwa teman-temannya di kelas berasal dari berbagai daerah dengan budaya yang berbeda. Ada yang dari Jawa, Sumatera, Sulawesi, dan Papua. Mereka saling bercerita tentang budaya daerah masing-masing.",
+                question: "Sikap apa yang sebaiknya ditunjukkan Andi dalam menghadapi keragaman budaya teman-temannya?",
+                options: [
+                    "Memaksakan teman-teman untuk mengikuti budaya sendiri agar lebih mudah berkomunikasi dan tidak ada perbedaan lagi",
+                    "Menghindari berteman dengan yang berbeda budaya karena khawatir akan terjadi konflik dan kesalahpahaman di kemudian hari",
+                    "Menghargai setiap perbedaan budaya, mau belajar dari budaya lain, dan tidak menganggap budaya sendiri paling baik",
+                    "Membedakan perlakuan kepada teman berdasarkan budaya mereka dan hanya berteman dengan yang budayanya sama saja"
+                ],
+                answer: 2
+            },
+            {
+                stimulus: "Tradisi Kupatan dilakukan 7 hari setelah Idul Fitri dengan membuat ketupat. Kata 'kupat' berasal dari bahasa Jawa 'ngaku lepat' yang berarti mengakui kesalahan. Janur yang membungkus ketupat juga memiliki makna filosofis.",
+                question: "Apa makna filosofis dari janur yang membungkus ketupat dan bagaimana relevansinya dengan kehidupan sehari-hari?",
+                options: [
+                    "Janur yang berasal dari kelapa menunjukkan bahwa ketupat harus dibuat dari bahan alami tanpa campuran bahan kimia modern",
+                    "Janur yang hijau melambangkan kemakmuran dan kekayaan yang akan datang setelah menjalankan ibadah puasa dengan penuh keikhlasan",
+                    "Janur yang mudah sobek mengingatkan bahwa hubungan persaudaraan sangat rapuh dan harus dijaga dengan memberikan hadiah ketupat",
+                    "Anyaman janur yang rumit melambangkan kerumitan kesalahan manusia, mengajarkan kita untuk introspeksi dan saling memaafkan dalam kehidupan"
+                ],
+                answer: 3
+            },
+            {
+                stimulus: "Masyarakat Trenggalek memiliki tradisi Tiban yaitu ritual perang cambuk yang dilakukan saat kemarau panjang. Dua kelompok saling mencambuk dengan pecut lidi aren diiringi musik gamelan. Banyak orang salah mengira ini sebagai bentuk kekerasan.",
+                question: "Apa makna sebenarnya dari tradisi Tiban dan apa pesan yang ingin disampaikan?",
+                options: [
+                    "Bukan kekerasan yang ditonjolkan, melainkan permohonan hujan kepada Tuhan dan pesan luhur untuk menjaga keseimbangan alam dan lingkungan",
+                    "Menunjukkan kekuatan fisik laki-laki dalam masyarakat Trenggalek agar ditakuti oleh desa lain dan menjadi yang terkuat",
+                    "Melatih kemampuan bertarung masyarakat agar siap berperang membela daerah jika ada serangan dari pihak musuh luar",
+                    "Menghibur masyarakat di musim kemarau dengan pertunjukan yang seru dan menegangkan untuk menghilangkan kebosanan warga"
+                ],
+                answer: 0
+            },
+            {
+                stimulus: "Rumah Betang di Kalimantan adalah rumah panjang yang dihuni bersama oleh beberapa keluarga suku Dayak. Panjangnya bisa mencapai 150 meter dan tingginya beberapa meter dari tanah. Semua keluarga hidup rukun dalam satu rumah besar.",
+                question: "Apa nilai kearifan lokal yang tercermin dari arsitektur dan fungsi Rumah Betang?",
+                options: [
+                    "Nilai penghematan biaya pembangunan rumah karena lebih murah membuat satu rumah besar daripada banyak rumah kecil terpisah",
+                    "Nilai kebersamaan, gotong royong, dan persaudaraan antar keluarga dalam menjalani kehidupan bersama dengan saling membantu dan melindungi",
+                    "Nilai pertahanan dari serangan musuh karena rumah tinggi dan panjang sehingga mudah mengawasi dan mempertahankan wilayah",
+                    "Nilai efisiensi penggunaan lahan karena tanah di Kalimantan terbatas sehingga harus memaksimalkan ruang yang ada dengan baik"
+                ],
+                answer: 1
+            },
+            {
+                stimulus: "Bu Ani mengajarkan muridnya bahwa Indonesia memiliki ribuan pulau dengan kondisi alam yang berbeda-beda. Ada yang pegunungan, dataran rendah, pantai, dan hutan. Perbedaan ini mempengaruhi cara hidup masyarakatnya.",
+                question: "Bagaimana kondisi geografis Indonesia mempengaruhi keragaman budaya yang ada di nusantara?",
+                options: [
+                    "Perbedaan alam hanya memengaruhi jenis rumah adat sedangkan budaya lainnya seperti tarian dan musik tetap sama di semua daerah",
+                    "Kondisi geografis tidak berpengaruh karena semua budaya di Indonesia sebenarnya sama hanya berbeda nama dan bahasa saja",
+                    "Perbedaan kondisi alam memengaruhi mata pencaharian, kebiasaan, makanan khas, dan pakaian adat yang disesuaikan dengan lingkungan setempat",
+                    "Kondisi geografis hanya penting untuk pariwisata dan tidak ada hubungannya dengan perkembangan budaya masyarakat setempat sama sekali"
+                ],
+                answer: 2
+            },
+            {
+                stimulus: "Tradisi Bebie di Muara Enim, Sumatera Selatan adalah kegiatan menanam padi secara bersama-sama. Setelah panen selesai, masyarakat mengadakan perayaan besar sebagai bentuk rasa syukur atas hasil panen yang berhasil dan melimpah.",
+                question: "Mengapa tradisi Bebie tetap dipertahankan hingga sekarang dan apa manfaatnya bagi masyarakat modern?",
+                options: [
+                    "Hanya sebagai daya tarik wisata untuk menarik turis asing yang ingin melihat cara tradisional menanam padi di Indonesia",
+                    "Karena tidak ada alat modern untuk menanam padi sehingga harus dilakukan secara manual dengan tenaga manusia yang banyak",
+                    "Tradisi ini menguntungkan secara ekonomi karena tidak perlu membayar buruh tani dan bisa menghemat biaya produksi pertanian",
+                    "Mengajarkan nilai gotong royong, efisiensi kerja, rasa syukur, dan mempererat hubungan sosial yang semakin penting di era individualistis"
+                ],
+                answer: 3
+            },
+            {
+                stimulus: "Gamelan adalah seperangkat alat musik tradisional Jawa yang terdiri dari berbagai instrumen seperti gong, kenong, saron, dan bonang. Musik gamelan sering digunakan dalam upacara adat dan pertunjukan wayang kulit.",
+                question: "Mengapa gamelan menjadi bagian penting dalam budaya Jawa dan bagaimana cara melestarikannya di era modern?",
+                options: [
+                    "Gamelan adalah identitas budaya Jawa yang sarat makna filosofis, dapat dilestarikan dengan mengajarkannya di sekolah dan mengintegrasikan dengan musik modern",
+                    "Gamelan penting hanya untuk acara resmi keraton dan tidak perlu dilestarikan karena sudah ada musik modern yang lebih praktis",
+                    "Gamelan sulit dipelajari dan hanya bisa dimainkan orang tua sehingga lebih baik digantikan dengan alat musik elektronik saja",
+                    "Gamelan hanya penting untuk museum dan dokumentasi sejarah tanpa perlu dimainkan lagi dalam kehidupan sehari-hari masyarakat"
+                ],
+                answer: 0
+            },
+            {
+                stimulus: "Deni melihat temannya Wayan menggunakan pakaian adat Bali saat upacara keagamaan. Beberapa teman lain tertawa dan menganggap pakaian tersebut aneh karena berbeda dengan pakaian sehari-hari yang biasa mereka kenakan.",
+                question: "Apa yang seharusnya dilakukan Deni dalam situasi tersebut untuk menunjukkan sikap menghargai keragaman budaya?",
+                options: [
+                    "Ikut tertawa bersama teman-teman agar tidak dianggap aneh dan tidak dikucilkan dari pergaulan kelompok teman sebayanya",
+                    "Menegur teman yang menertawakan dan menjelaskan bahwa pakaian adat adalah bagian dari budaya yang harus dihormati dan dijaga kelestariannya",
+                    "Diam saja dan tidak peduli karena bukan urusannya jika ada yang menertawakan pakaian adat budaya lain yang berbeda",
+                    "Menyarankan Wayan untuk tidak memakai pakaian adat lagi agar tidak ditertawakan dan bisa diterima dalam pergaulan sekolah"
+                ],
+                answer: 1
+            },
+            {
+                stimulus: "Nasi Tumpeng adalah makanan khas Jawa berbentuk kerucut yang terbuat dari nasi kuning dengan berbagai lauk pauk di sekelilingnya. Makanan ini selalu hadir dalam acara syukuran dan perayaan penting masyarakat Jawa.",
+                question: "Apa makna filosofis bentuk kerucut pada nasi tumpeng dan bagaimana relevansinya dengan nilai kehidupan?",
+                options: [
+                    "Bentuk kerucut melambangkan gunung yang mengarah ke atas sebagai simbol harapan dan doa kepada Tuhan serta rasa syukur atas berkah yang diterima",
+                    "Bentuk kerucut dibuat agar nasi lebih banyak dan terlihat besar sehingga bisa dibagikan kepada banyak orang dalam acara tersebut",
+                    "Bentuk kerucut hanya untuk kepraktisan agar mudah dipotong dan dibagikan tanpa ada makna filosofis atau simbolis tertentu di dalamnya",
+                    "Bentuk kerucut meniru piramida Mesir karena budaya Jawa dipengaruhi oleh peradaban Mesir kuno yang sudah ada lebih dahulu"
+                ],
+                answer: 0
+            },
+            {
+                stimulus: "Tradisi Larung Sembonyo di Pantai Prigi dilakukan nelayan untuk menghormati laut dan memohon keselamatan. Sesaji berisi hasil bumi dan bunga dilarung ke laut diiringi doa bersama dan pertunjukan seni.",
+                question: "Apa nilai kearifan lokal yang dapat dipetik dari tradisi Larung Sembonyo bagi generasi muda saat ini?",
+                options: [
+                    "Nilai pemborosan karena membuang makanan ke laut padahal bisa diberikan kepada orang miskin yang membutuhkan bantuan makanan",
+                    "Nilai takhayul dan kepercayaan kuno yang sudah tidak relevan dengan perkembangan zaman modern dan kemajuan teknologi saat ini",
+                    "Nilai rasa syukur kepada alam, menghormati sumber penghidupan, menjaga keseimbangan ekosistem laut, dan mempererat solidaritas masyarakat pesisir",
+                    "Nilai wisata semata untuk menarik turis dan menghasilkan uang tanpa ada makna spiritual atau filosofis yang mendalam di dalamnya"
+                ],
+                answer: 2
+            },
+            {
+                stimulus: "Dalam upacara adat Ngitung Batih di Dongko, Trenggalek. Ada beberapa warga menolak karena kegiatan tersebut mengambur-hamburkan uang. Makanan yang disajikan, kesenian yang ditampilkan serta rias dan busananya membutuhkan biaya yang banyak.",
+                question: "Bagaimana menurut pendapatmu jika dikaitkan dengan menghargai kearifan lokal?",
+                options: [
+                    "Memberikan wawasan kepada warga tersebut bahwa sebuah tradisi kearifan lokal perlu dihargai karena meupakan warisan leluhur",
+                    "Mengikuti pendapat warga tersebut untuk tidak ikut kegiatan Ngitung Batih karena dapat mengurangi penghasilan keluarga",
+                    "Upacara adat dilakukan dengan sederhana saja, tidak ada acara makan-makan, tanpa ada pertunjukan kesenian sehingga lebih menghemat pengeluaran",
+                    "Kegiatan upacara adat dilakukan di rumah masing-masing bersama anggota keluarganya"
+                ],
+                answer: 0
+            },
+            {
+                stimulus: "Tari Saman dari Aceh telah diakui UNESCO sebagai Warisan Budaya Takbenda. Namun, generasi muda lebih tertarik belajar tarian modern K-Pop daripada tarian tradisional daerah mereka sendiri.",
+                question: "Apa upaya yang paling efektif untuk membuat generasi muda tertarik mempelajari tarian tradisional?",
+                options: [
+                    "Melarang semua tarian modern masuk ke sekolah dan hanya mengizinkan siswa belajar tarian tradisional saja tanpa pilihan lain",
+                    "Memaksa semua siswa untuk wajib belajar tarian tradisional dan memberikan sanksi tegas bagi yang menolak atau tidak serius dalam berlatih",
+                    "Membiarkan saja karena tarian tradisional memang sudah ketinggalan zaman dan tidak mungkin bersaing dengan budaya pop modern global",
+                    "Mengkolaborasikan tarian tradisional dengan musik modern dan mengadakan kompetisi menarik"
+                ],
+                answer: 3
+            },
+            {
+                stimulus: "Di kampung adat Cireundeu, Cimahi, masyarakat memilih mengonsumsi rasi (beras singkong) sebagai makanan pokok menggantikan nasi. Tradisi ini bertahan hingga kini meski beras mudah didapat dan lebih populer.",
+                question: "Apa nilai kearifan lokal dari tradisi masyarakat Cireundeu dan mengapa penting untuk dihormati?",
+                options: [
+                    "Menunjukkan ketahanan pangan lokal, kemandirian, dan tidak bergantung pada satu jenis pangan, serta menghargai kearifan leluhur dalam diversifikasi pangan",
+                    "Menunjukkan kemiskinan masyarakat yang tidak mampu membeli beras sehingga terpaksa mengonsumsi makanan pengganti yang lebih murah",
+                    "Hanya tradisi unik untuk menarik perhatian media dan wisatawan tanpa makna mendalam atau nilai filosofis yang berarti bagi kehidupan",
+                    "Menunjukkan ketidakmampuan beradaptasi dengan modernisasi dan seharusnya beralih ke beras seperti masyarakat modern pada umumnya"
+                ],
+                answer: 0
+            },
+            {
+                stimulus: "Tongkonan adalah rumah adat Toraja dengan atap melengkung seperti perahu. Dinding rumah dihiasi ukiran penuh makna. Pembangunan satu rumah Tongkonan bisa memakan waktu bertahun-tahun dan biaya sangat besar.",
+                question: "Mengapa masyarakat Toraja tetap mempertahankan tradisi membangun Tongkonan meski memerlukan waktu lama dan biaya besar?",
+                options: [
+                    "Karena tidak mengenal teknologi modern dalam membangun rumah dan terpaksa menggunakan cara tradisional yang memakan waktu sangat lama",
+                    "Tongkonan adalah identitas budaya, lambang status keluarga, pusat kehidupan sosial, dan simbol penghormatan kepada leluhur yang tidak bisa digantikan nilainya",
+                    "Hanya untuk memamerkan kekayaan keluarga kepada masyarakat luas agar dipandang sebagai keluarga yang paling kaya dan terhormat",
+                    "Karena pemerintah memaksa mereka membangun rumah tradisional untuk kepentingan pariwisata daerah dan meningkatkan pendapatan asli daerah"
+                ],
+                answer: 1
+            },
+            
+            {
+                stimulus: "Sekolah akan mengadakan festival budaya. Panitia mengusulkan agar semua siswa memakai pakaian adat Jawa saja karena mayoritas siswa berasal dari Jawa. Beberapa siswa dari daerah lain merasa tidak adil dengan keputusan tersebut.",
+                question: "Apa solusi terbaik yang mencerminkan sikap menghargai keragaman budaya di sekolah?",
+                options: [
+                    "Hanya siswa yang memiliki pakaian adat yang boleh ikut festival, siswa lainnya menjadi penonton saja agar tidak ribet dengan urusan perbedaan",
+                    "Tetap memakai pakaian adat Jawa karena ini daerah Jawa dan siswa dari daerah lain harus menghormati keputusan mayoritas yang sudah ditetapkan",
+                    "Memakai pakaian modern saja agar tidak ada yang merasa dibeda-bedakan dan semua siswa tampak sama tanpa menonjolkan perbedaan budaya",
+                    "Setiap siswa bebas memakai pakaian adat daerah masing-masing untuk menunjukkan keberagaman budaya Indonesia yang indah dan saling menghormati perbedaan"
+                ],
+                answer: 3
+            },
+            {
+                stimulus: "Papeda adalah makanan pokok masyarakat Maluku dan Papua dari sagu. Teksturnya lengket dan berbeda dengan nasi. Banyak orang dari daerah lain menganggap papeda tidak enak dan sulit dimakan karena tidak terbiasa.",
+                question: "Bagaimana sikap yang menunjukkan penghargaan terhadap keragaman makanan khas daerah?",
+                options: [
+                    "Mencoba memahami bahwa setiap daerah memiliki makanan khas sesuai bahan lokal, tidak membandingkan dengan makanan sendiri, dan menghargai sebagai identitas budaya",
+                    "Boleh tidak menyukai tetapi tidak menghina atau merendahkan makanan khas daerah lain di hadapan orang dari daerah tersebut saja",
+                    "Menganggap makanan sendiri paling enak dan makanan daerah lain aneh karena memang berbeda dengan yang biasa kita konsumsi sehari-hari",
+                    "Tidak perlu mencoba makanan daerah lain dan cukup memakan makanan daerah sendiri saja agar tidak merasakan hal aneh dan tidak nyaman"
+                ],
+                answer: 0
+            }
+        ];
+
+        function showQuiz() {
+            const quizSection = document.getElementById('quizSection');
+            let html = `
+                <h2 style="color: #667eea; font-size: 24px; margin-bottom: 20px;">📝 LATIHAN SOAL</h2>
+                <div class="content-detail">
+                    <div class="input-group">
+                        <label>Nama Lengkap:</label>
+                        <input type="text" id="studentName" placeholder="Masukkan nama lengkap Anda">
+                    </div>
+                    <div class="input-group">
+                        <label>Nomor Absen:</label>
+                        <input type="number" id="studentId" placeholder="Masukkan nomor absen Anda">
+                    </div>
+                    <button class="menu-btn blue" onclick="startQuiz()" style="width: 100%; margin-top: 20px;">MULAI MENGERJAKAN</button>
+                </div>
+                <button class="back-btn" onclick="goBack()">⬅️ KEMBALI</button>
+            `;
+            
+            quizSection.innerHTML = html;
+            quizSection.classList.remove('hidden');
+            history.push('quizSection');
+            window.history.pushState({}, '');
+        }
+
+        function startQuiz() {
+            const name = document.getElementById('studentName').value.trim();
+            const studentId = document.getElementById('studentId').value.trim();
+            
+            if (!name || !studentId) {
+                alert('Mohon isi nama dan nomor absen terlebih dahulu!');
+                return;
+            }
+            
+            quizData.name = name;
+            quizData.studentId = studentId;
+            quizData.answers = [];
+            quizData.score = 0;
+            
+            const shuffledQuestions = [...quizQuestions].sort(() => Math.random() - 0.5);
+            
+            renderQuiz(shuffledQuestions);
+        }
+
+        function renderQuiz(questions) {
+            const quizSection = document.getElementById('quizSection');
+            let currentQuestion = 0;
+            
+            function showQuestion(index) {
+                const q = questions[index];
+                const isAnswered = quizData.answers[index] !== undefined;
+                
+                let html = `
+                    <h2 style="color: #667eea; font-size: 26px; margin-bottom: 15px;">📝 LATIHAN SOAL</h2>
+                    <div style="background: #e7f3ff; padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <strong style="font-size: 19px;">Nama:</strong> <span style="font-size: 18px;">${quizData.name}</span><br>
+                                <strong style="font-size: 19px;">No. Absen:</strong> <span style="font-size: 18px;">${quizData.studentId}</span>
+                            </div>
+                            <div style="background: white; padding: 10px 20px; border-radius: 10px; text-align: center;">
+                                <div style="font-size: 16px; color: #667eea; font-weight: bold;">Soal</div>
+                                <div style="font-size: 28px; font-weight: bold; color: #667eea;">${index + 1}/${questions.length}</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-bar" style="margin-bottom: 25px;">
+                        <div class="progress-fill" style="width: ${((index + 1) / questions.length) * 100}%">${index + 1} / ${questions.length}</div>
+                    </div>
+                    
+                    <div class="quiz-question" style="font-size: 18px; line-height: 1.9;">
+                        <div class="quiz-stimulus" style="font-size: 17px; line-height: 1.9;">${q.stimulus}</div>
+                        <h3 style="color: #667eea; margin: 20px 0 15px 0; font-size: 19px; line-height: 1.8;"><strong>Pertanyaan:</strong><br>${q.question}</h3>
+                        <div class="quiz-options">
+                            ${q.options.map((opt, optIdx) => `
+                                <div class="quiz-option ${quizData.answers[index] === optIdx ? 'selected' : ''}" 
+                                     data-option="${optIdx}"
+                                     style="font-size: 17px; line-height: 1.7; padding: 18px; cursor: pointer;">
+                                    <strong>${String.fromCharCode(65 + optIdx)}.</strong> ${opt}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 25px; text-align: center; padding: 15px; background: ${isAnswered ? '#d4edda' : '#fff3cd'}; border-radius: 10px; font-size: 17px;">
+                        ${isAnswered ? 
+                            '<strong style="color: #155724;">✅ Soal ini sudah dijawab</strong>' : 
+                            '<strong style="color: #856404;">⚠️ Soal ini belum dijawab</strong>'
+                        }
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px; margin-top: 25px; flex-wrap: wrap;">
+                        <button class="back-btn" onclick="previousQuestion()" 
+                                style="flex: 1; min-width: 140px; margin: 0; font-size: 17px; ${index === 0 ? 'opacity: 0.5; pointer-events: none;' : ''}" 
+                                ${index === 0 ? 'disabled' : ''}>
+                            ⬅️ SOAL SEBELUMNYA
+                        </button>
+                        <button class="back-btn" onclick="nextQuestion()" 
+                                style="flex: 1; min-width: 140px; margin: 0; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); font-size: 17px; ${index === questions.length - 1 ? 'display: none;' : ''}">
+                            SOAL SELANJUTNYA ➡️
+                        </button>
+                    </div>
+                    
+                    <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+                        ${index === questions.length - 1 ? `
+                            <button class="menu-btn green" onclick="submitQuiz()" style="flex: 1; margin: 0; font-size: 17px; padding: 18px;">
+                                ✅ SELESAI & LIHAT NILAI
+                            </button>
+                        ` : ''}
+                        <button class="menu-btn orange" onclick="submitQuizAsIs()" style="flex: 1; margin: 0; font-size: 17px; padding: 18px;">
+                            📤 KUMPULKAN SEADANYA
+                        </button>
+                    </div>
+                    
+                    <div style="margin-top: 20px; padding: 20px; background: #f8f9fa; border-radius: 12px;">
+                        <h4 style="margin: 0 0 15px 0; color: #667eea; font-size: 18px;">📊 Status Pengerjaan:</h4>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(45px, 1fr)); gap: 8px;">
+                            ${questions.map((_, idx) => `
+                                <button onclick="jumpToQuestion(${idx})" 
+                                        style="padding: 12px 8px; border: 2px solid ${quizData.answers[idx] !== undefined ? '#43e97b' : '#ddd'}; 
+                                               background: ${idx === index ? '#667eea' : quizData.answers[idx] !== undefined ? '#d4edda' : 'white'}; 
+                                               color: ${idx === index ? 'white' : quizData.answers[idx] !== undefined ? '#155724' : '#666'}; 
+                                               border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 16px; transition: all 0.3s;">
+                                    ${idx + 1}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div style="margin-top: 15px; font-size: 16px; color: #666;">
+                            <strong>Keterangan:</strong><br>
+                            <span style="display: inline-block; width: 20px; height: 20px; background: #d4edda; border: 2px solid #43e97b; border-radius: 4px; margin-right: 8px; vertical-align: middle;"></span> Sudah dijawab<br>
+                            <span style="display: inline-block; width: 20px; height: 20px; background: white; border: 2px solid #ddd; border-radius: 4px; margin-right: 8px; vertical-align: middle; margin-top: 5px;"></span> Belum dijawab<br>
+                            <span style="display: inline-block; width: 20px; height: 20px; background: #667eea; border-radius: 4px; margin-right: 8px; vertical-align: middle; margin-top: 5px;"></span> Soal saat ini
+                        </div>
+                    </div>
+                    
+                    <button class="back-btn" onclick="confirmBackFromQuiz()" style="margin-top: 20px; font-size: 17px; padding: 18px;">
+                        🏠 KEMBALI KE MENU UTAMA
+                    </button>
+                `;
+                
+                quizSection.innerHTML = html;
+                
+                // Add event listeners for options
+                setTimeout(() => {
+                    document.querySelectorAll('.quiz-option').forEach(option => {
+                        option.addEventListener('click', function() {
+                            const optionIdx = parseInt(this.dataset.option);
+                            
+                            // Remove selected class from all options
+                            document.querySelectorAll('.quiz-option').forEach(opt => {
+                                opt.classList.remove('selected');
+                            });
+                            
+                            // Add selected class to clicked option
+                            this.classList.add('selected');
+                            
+                            // Save answer
+                            quizData.answers[index] = optionIdx;
+                            
+                            // Update display after a short delay
+                            setTimeout(() => {
+                                showQuestion(index);
+                            }, 300);
+                        });
+                    });
+                }, 100);
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+            
+            // Navigation functions
+            window.nextQuestion = function() {
+                if (currentQuestion < questions.length - 1) {
+                    currentQuestion++;
+                    showQuestion(currentQuestion);
+                }
+            };
+            
+            window.previousQuestion = function() {
+                if (currentQuestion > 0) {
+                    currentQuestion--;
+                    showQuestion(currentQuestion);
+                }
+            };
+            
+            window.jumpToQuestion = function(index) {
+                currentQuestion = index;
+                showQuestion(currentQuestion);
+            };
+            
+            // Show first question
+            showQuestion(0);
+        }
+
+        function confirmBackFromQuiz() {
+            if (confirm('Jawaban Anda belum dikumpulkan. Yakin ingin kembali ke menu utama?')) {
+                quizData.answers = [];
+                backToMenu();
+            }
+        }
+
+        function submitQuiz() {
+            if (quizData.answers.length < quizQuestions.length) {
+                const unanswered = quizQuestions.length - quizData.answers.filter(a => a !== undefined).length;
+                if (!confirm(`Masih ada ${unanswered} soal yang belum dijawab! Yakin ingin selesai?`)) {
+                    return;
+                }
+            }
+            
+            calculateAndShowScore();
+        }
+
+        function submitQuizAsIs() {
+            const answered = quizData.answers.filter(a => a !== undefined).length;
+            if (answered === 0) {
+                alert('Anda belum menjawab satu soal pun! Silakan jawab minimal 1 soal.');
+                return;
+            }
+            
+            if (confirm(`Anda telah menjawab ${answered} dari ${quizQuestions.length} soal. Kumpulkan sekarang?`)) {
+                calculateAndShowScore();
+            }
+        }
+
+        function calculateAndShowScore() {
+            let score = 0;
+            let correctAnswers = 0;
+            
+            quizData.answers.forEach((answer, idx) => {
+                if (answer !== undefined && answer === quizQuestions[idx].answer) {
+                    score += 5;
+                    correctAnswers++;
+                }
+            });
+            
+            quizData.score = score;
+            const answeredCount = quizData.answers.filter(a => a !== undefined).length;
+            showScore(correctAnswers, answeredCount);
+        }
+
+        function showScore(correctAnswers, answeredCount) {
+            const quizSection = document.getElementById('quizSection');
+            const percentage = (quizData.score / 100) * 100;
+            let grade = '';
+            
+            if (percentage >= 90) grade = 'A (Sangat Baik)';
+            else if (percentage >= 80) grade = 'B (Baik)';
+            else if (percentage >= 70) grade = 'C (Cukup)';
+            else if (percentage >= 60) grade = 'D (Kurang)';
+            else grade = 'E (Sangat Kurang)';
+            
+            let html = `
+                <h2 style="color: #667eea; font-size: 24px; margin-bottom: 20px;">🎉 HASIL LATIHAN SOAL</h2>
+                <div class="score-board">
+                    <h2>SELAMAT!</h2>
+                    <div style="background: white; color: #333; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                        <p style="font-size: 18px; margin: 10px 0;"><strong>Nama:</strong> ${quizData.name}</p>
+                        <p style="font-size: 18px; margin: 10px 0;"><strong>No. Absen:</strong> ${quizData.studentId}</p>
+                    </div>
+                    <div class="score">${quizData.score}</div>
+                    <p style="font-size: 20px; margin: 15px 0;"><strong>Nilai: ${grade}</strong></p>
+                    <p style="font-size: 17px;">Soal Dijawab: ${answeredCount} dari ${quizQuestions.length} soal</p>
+                    <p style="font-size: 17px;">Jawaban Benar: ${correctAnswers} soal</p>
+                    <p style="font-size: 17px;">Jawaban Salah: ${answeredCount - correctAnswers} soal</p>
+                </div>
+                <div class="action-buttons">
+                    <button class="btn-print" onclick="printScore()">🖨️ CETAK PDF</button>
+                    <button class="btn-share" onclick="shareScore()">📱 BAGIKAN</button>
+                </div>
+                <button class="btn-retry" style="width: 100%; margin-top: 15px; padding: 15px; border: none; border-radius: 10px; font-size: 18px; font-weight: bold; cursor: pointer; color: white;" onclick="retryQuiz()">🔄 KERJAKAN LAGI</button>
+                <button class="back-btn" onclick="backToMenu()" style="margin-top: 15px;">🏠 KEMBALI KE MENU UTAMA</button>
+            `;
+            
+            quizSection.innerHTML = html;
+        }
+
+        function printScore() {
+            const answeredCount = quizData.answers.filter(a => a !== undefined).length;
+            const correctAnswers = Math.floor(quizData.score / 5);
+            
+            const printWindow = window.open('', '', 'width=800,height=600');
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Hasil Latihan Soal - meKeLoTreng</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; padding: 40px; }
+                        .header { text-align: center; margin-bottom: 30px; border-bottom: 3px solid #667eea; padding-bottom: 20px; }
+                        .content { margin: 20px 0; }
+                        .score-box { background: #f0f0f0; padding: 20px; border-radius: 10px; text-align: center; margin: 20px 0; }
+                        .score { font-size: 48px; font-weight: bold; color: #667eea; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+                        td { padding: 10px; border-bottom: 1px solid #ddd; }
+                        .label { font-weight: bold; width: 200px; }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <h1 style="color: #667eea; margin: 0;">🗺️ meKeLoTreng</h1>
+                        <p style="margin: 5px 0;">Mengenal Keragaman Lokal Trenggalek</p>
+                        <h2 style="margin-top: 15px;">HASIL LATIHAN SOAL</h2>
+                    </div>
+                    <div class="content">
+                        <table>
+                            <tr>
+                                <td class="label">Nama Siswa</td>
+                                <td>: ${quizData.name}</td>
+                            </tr>
+                            <tr>
+                                <td class="label">Nomor Absen</td>
+                                <td>: ${quizData.studentId}</td>
+                            </tr>
+                            <tr>
+                                <td class="label">Tanggal</td>
+                                <td>: ${new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</td>
+                            </tr>
+                            <tr>
+                                <td class="label">Soal Dijawab</td>
+                                <td>: ${answeredCount} dari ${quizQuestions.length} soal</td>
+                            </tr>
+                            <tr>
+                                <td class="label">Jawaban Benar</td>
+                                <td>: ${correctAnswers} soal</td>
+                            </tr>
+                            <tr>
+                                <td class="label">Jawaban Salah</td>
+                                <td>: ${answeredCount - correctAnswers} soal</td>
+                            </tr>
+                        </table>
+                        <div class="score-box">
+                            <p style="margin: 0; font-size: 20px;">NILAI ANDA</p>
+                            <div class="score">${quizData.score}</div>
+                        </div>
+                        <p style="text-align: center; margin-top: 40px; color: #666;">
+                            Terus belajar dan tingkatkan pemahamanmu tentang<br>
+                            keragaman budaya dan kearifan lokal Indonesia!
+                        </p>
+                    </div>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        function shareScore() {
+            const answeredCount = quizData.answers.filter(a => a !== undefined).length;
+            const correctAnswers = Math.floor(quizData.score / 5);
+            
+            const text = `🎉 Hasil Latihan Soal meKeLoTreng 🎉\n\n` +
+                        `Nama: ${quizData.name}\n` +
+                        `No. Absen: ${quizData.studentId}\n` +
+                        `Nilai: ${quizData.score}\n` +
+                        `Dijawab: ${answeredCount} dari ${quizQuestions.length} soal\n` +
+                        `Benar: ${correctAnswers} soal\n\n` +
+                        `#meKeLoTreng #KeragamanBudaya #KearifanLokal`;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Hasil Latihan Soal meKeLoTreng',
+                    text: text
+                }).catch(err => console.log('Error sharing:', err));
+            } else {
+                const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(text)}`;
+                window.open(whatsappUrl, '_blank');
+            }
+        }
+
+        function retryQuiz() {
+            quizData.answers = [];
+            quizData.score = 0;
+            const shuffledQuestions = [...quizQuestions].sort(() => Math.random() - 0.5);
+            renderQuiz(shuffledQuestions);
+        }
+
+        function backToMenu() {
+            hideAllSections();
+            document.getElementById('mainMenu').classList.remove('hidden');
+            document.getElementById('mainMenu').classList.add('fade-in');
+            history = ['mainMenu'];
+            currentSection = 'mainMenu';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize - Start at main menu
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ensure main menu is shown on load
+            hideAllSections();
+            document.getElementById('mainMenu').classList.remove('hidden');
+            currentSection = 'mainMenu';
+            history = ['mainMenu'];
+        });
+
+        // Handle refresh
+        window.addEventListener('beforeunload', function() {
+            quizData.answers = [];
+            quizData.score = 0;
+        });
+
+        // Add install prompt for PWA
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // Show install button in about section
+            const aboutSection = document.getElementById('tentangSection');
+            if (aboutSection && !document.getElementById('installBtn')) {
+                const installBtn = document.createElement('button');
+                installBtn.id = 'installBtn';
+                installBtn.className = 'menu-btn green';
+                installBtn.style.width = '100%';
+                installBtn.style.marginTop = '20px';
+                installBtn.innerHTML = '📱 INSTALL APLIKASI';
+                installBtn.onclick = async () => {
+                    if (deferredPrompt) {
+                        deferredPrompt.prompt();
+                        const { outcome } = await deferredPrompt.userChoice;
+                        deferredPrompt = null;
+                        if (outcome === 'accepted') {
+                            alert('Terima kasih telah menginstall aplikasi meKeLoTreng! 🎉');
+                        }
+                    }
+                };
+            }
+        });
+    </script>
+</body>
+</html>
